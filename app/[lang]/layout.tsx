@@ -1,0 +1,40 @@
+import type { Metadata } from "next";
+import { Alexandria, IBM_Plex_Sans_Arabic } from "next/font/google";
+import { SiteFooter } from "@/components/SiteFooter";
+import { SiteHeader } from "@/components/SiteHeader";
+import { dirOf, locales } from "@/lib/i18n";
+import { getPage } from "@/lib/page";
+import "../globals.css";
+
+const heading = Alexandria({ variable: "--font-heading", subsets: ["arabic", "latin"] });
+const body = IBM_Plex_Sans_Arabic({
+  variable: "--font-body",
+  subsets: ["arabic", "latin"],
+  weight: ["400", "600"],
+});
+
+export const generateStaticParams = () => locales.map((lang) => ({ lang }));
+
+export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Promise<Metadata> {
+  const { t } = await getPage(params);
+  return {
+    title: { default: t.siteTitle, template: `%s | ${t.siteName}` },
+    description: t.siteDescription,
+  };
+}
+
+export default async function RootLayout({ children, params }: LayoutProps<"/[lang]">) {
+  const { lang, t } = await getPage(params);
+  return (
+    <html lang={lang} dir={dirOf(lang)} className={`${heading.variable} ${body.variable}`}>
+      <body>
+        <a href="#main" className="skip-link">
+          {t.skip}
+        </a>
+        <SiteHeader lang={lang} />
+        <main id="main">{children}</main>
+        <SiteFooter lang={lang} />
+      </body>
+    </html>
+  );
+}
