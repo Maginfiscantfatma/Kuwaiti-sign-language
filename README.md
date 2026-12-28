@@ -2,7 +2,7 @@
 
 A virtual demo of a Civil Service Bureau reference for Deaf citizens, in Arabic and English. It is not an official government site. Built with Next.js.
 
-**No sign is ever made up.** The site shows a Kuwaiti sign first. When there is none, it shows an Arabic Sign Language one and labels it as Arabic. When there is neither, it says so. See `data/clips.ts` for how to add one.
+**No sign is ever made up.** The site shows a Kuwaiti sign first. When there is none, it shows an Arabic Sign Language one and labels it as Arabic. For the trial only, an American Sign Language one comes last, with its own label. When there is none, the site says so. See `data/clips.ts` for how to add one.
 
 Sign in with any invented name and any 3 digits. Numbers 900 to 999 open the projects manager section. Numbers ending in 0 are not appointed yet.
 
@@ -26,6 +26,7 @@ Open http://localhost:3000.
 - `app/[lang]/samples`, `learn`, `dictionary`, `quiz` – the older practice screens. Nothing links to them, because their signs are made up.
 - `data/signs.ts` – topics and signs. Each sign is a hand shape, a place and a movement; the drawing and the instructions both come from these.
 - `lib/i18n.ts` – all interface text in both languages.
+- `app/api/asl` – American signs for the trial, from [Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:ASL_numbers). `data/americanSigns.ts` lists them. Use `/api/asl?key=number:5` for one sign.
 - `app/api/kuwait-now` – the time and weather in Kuwait City, from [Open-Meteo](https://open-meteo.com/) (free for non-commercial use, CC BY 4.0).
 - `proxy.ts` – sends visitors to their language.
 - `Claude.md` – project rules.

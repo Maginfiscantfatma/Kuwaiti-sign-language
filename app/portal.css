@@ -38,10 +38,11 @@ form.form { display: grid; gap: 18px; justify-items: start; }
 .sign-stage-empty svg { width: 130px; }
 
 .sign-media { margin: 0; border: 1px solid var(--line); }
-.sign-media img { display: block; width: 100%; max-height: 380px; object-fit: contain; background: #fff; }
+.sign-media img { display: block; width: 100%; height: min(300px, 60vw); object-fit: contain; background: #fff; }
 .sign-media figcaption { display: grid; justify-items: start; gap: 4px; padding: 12px 14px; font-size: 0.95rem; color: var(--muted); overflow-wrap: anywhere; }
 .sign-language { padding: 2px 12px; border-radius: 14px; color: var(--ink); }
 .sign-language-arabic { background: var(--ochre); }
+.sign-language-american { background: #fff; border: 2px solid var(--ink); }
 .sign-language-kuwaiti { background: var(--green-tint); }
 
 .agency-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 14px; }

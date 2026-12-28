@@ -6,7 +6,9 @@
  * - When there is no Kuwaiti sign, Arabic Sign Language may stand in. The site
  *   labels it as Arabic, not Kuwaiti.
  * - Never draw, guess or generate a sign. Every entry needs a real source that
- *   allows its use. Never use English sign languages.
+ *   allows its use.
+ * - American Sign Language is the last choice, for the trial only. Those signs
+ *   are in americanSigns.ts and arrive through /api/asl.
  *
  * To add one: put the video or picture in `public/signs`, then add a line to
  * the right list, such as
