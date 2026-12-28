@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getMessages, type Locale } from "@/lib/i18n";
 import { LanguageToggle } from "./LanguageToggle";
 import { NavLinks } from "./NavLinks";
+import { SignOutButton } from "./portal/SignOutButton";
 
 export function SiteHeader({ lang }: { lang: Locale }) {
   return (
@@ -11,7 +12,10 @@ export function SiteHeader({ lang }: { lang: Locale }) {
           {getMessages(lang).siteName}
         </Link>
         <NavLinks lang={lang} />
-        <LanguageToggle lang={lang} />
+        <div className="site-header-end">
+          <SignOutButton lang={lang} />
+          <LanguageToggle lang={lang} />
+        </div>
       </div>
     </header>
   );

@@ -15,4 +15,4 @@ export function proxy(request: NextRequest) {
   return NextResponse.redirect(url);
 }
 
-export const config = { matcher: ["/((?!_next|.*\\..*).*)"] };
+export const config = { matcher: ["/((?!api/|_next|.*\\..*).*)"] };

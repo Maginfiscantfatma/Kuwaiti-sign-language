@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { Alexandria, IBM_Plex_Sans_Arabic } from "next/font/google";
+import { KuwaitNowBar } from "@/components/kuwait-now/KuwaitNowBar";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { dirOf, locales } from "@/lib/i18n";
 import { getPage } from "@/lib/page";
 import "../globals.css";
+import "../portal.css";
 
 const heading = Alexandria({ variable: "--font-heading", subsets: ["arabic", "latin"] });
 const body = IBM_Plex_Sans_Arabic({
@@ -31,6 +33,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
         <a href="#main" className="skip-link">
           {t.skip}
         </a>
+        <KuwaitNowBar lang={lang} />
         <SiteHeader lang={lang} />
         <main id="main">{children}</main>
         <SiteFooter lang={lang} />

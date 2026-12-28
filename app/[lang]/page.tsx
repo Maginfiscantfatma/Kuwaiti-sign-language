@@ -1,49 +1,19 @@
-import { ButtonLink } from "@/components/ButtonLink";
-import { HeroDemo } from "@/components/HeroDemo";
-import { SaduBand } from "@/components/SaduBand";
-import { TopicGrid } from "@/components/TopicGrid";
-import { topics } from "@/data/signs";
+import { LoginForm } from "@/components/portal/LoginForm";
 import { getPage } from "@/lib/page";
+import { getPortalText } from "@/lib/portalText";
 
-export default async function HomePage({ params }: PageProps<"/[lang]">) {
-  const { lang, t } = await getPage(params);
+export default async function LoginPage({ params }: PageProps<"/[lang]">) {
+  const { lang } = await getPage(params);
+  const t = getPortalText(lang).login;
   return (
-    <>
-      <section className="hero">
-        <div className="wrap hero-row">
-          <div className="hero-text">
-            <h1>{t.home.title}</h1>
-            <p>{t.home.intro}</p>
-            <div className="actions">
-              <ButtonLink href={`/${lang}/learn`} variant="light">
-                {t.home.start}
-              </ButtonLink>
-              <ButtonLink href={`/${lang}/quiz`} variant="plain">
-                {t.home.quiz}
-              </ButtonLink>
-            </div>
-          </div>
-          <HeroDemo signs={topics[0].signs} lang={lang} />
+    <section className="hero login">
+      <div className="wrap hero-row">
+        <div className="hero-text">
+          <h1>{t.title}</h1>
+          <p>{t.intro}</p>
         </div>
-      </section>
-      <SaduBand />
-      <div className="wrap stack">
-        <section>
-          <h2>{t.home.topics}</h2>
-          <TopicGrid lang={lang} />
-        </section>
-        <section>
-          <h2>{t.home.partsTitle}</h2>
-          <ul className="parts">
-            {t.home.parts.map((part) => (
-              <li key={part.title}>
-                <h3>{part.title}</h3>
-                <p>{part.text}</p>
-              </li>
-            ))}
-          </ul>
-        </section>
+        <LoginForm lang={lang} />
       </div>
-    </>
+    </section>
   );
 }

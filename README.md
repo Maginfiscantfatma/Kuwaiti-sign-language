@@ -1,8 +1,10 @@
-# Ishara
+# Virtual reference for Deaf Kuwaitis
 
-A website for learning Kuwaiti sign language, in English and Arabic. Built with Next.js.
+A virtual demo of a Civil Service Bureau reference for Deaf citizens, in Arabic and English. It is not an official government site. Built with Next.js.
 
-**The signs are made-up samples.** They have not been checked against real Kuwaiti Sign Language. Replace them with signs reviewed by Deaf Kuwaiti signers before anyone uses the site to learn.
+**No sign is ever made up.** The site shows a Kuwaiti sign first. When there is none, it shows an Arabic Sign Language one and labels it as Arabic. When there is neither, it says so. See `data/clips.ts` for how to add one.
+
+Sign in with any invented name and any 3 digits. Numbers 900 to 999 open the projects manager section. Numbers ending in 0 are not appointed yet.
 
 ## Run it
 
@@ -17,7 +19,13 @@ Open http://localhost:3000.
 
 - `app/[lang]` – the screens. `lang` is `en` or `ar`.
 - `components` – the reusable pieces the screens are built from.
+- `data/agencies.ts` – the 17 virtual agencies with their questions, answers and requests.
+- `data/levels.ts` – the six sign language levels.
+- `data/clips.ts` – Kuwaiti signs, and Arabic signs that stand in for missing ones.
+- `lib/portalText.ts` – text for these screens in both languages.
+- `app/[lang]/samples`, `learn`, `dictionary`, `quiz` – the older practice screens. Nothing links to them, because their signs are made up.
 - `data/signs.ts` – topics and signs. Each sign is a hand shape, a place and a movement; the drawing and the instructions both come from these.
 - `lib/i18n.ts` – all interface text in both languages.
+- `app/api/kuwait-now` – the time and weather in Kuwait City, from [Open-Meteo](https://open-meteo.com/) (free for non-commercial use, CC BY 4.0).
 - `proxy.ts` – sends visitors to their language.
 - `Claude.md` – project rules.

@@ -14,9 +14,9 @@ export const num = (value: number, lang: Locale) =>
   new Intl.NumberFormat(lang === "ar" ? "ar-u-nu-arab" : "en").format(value);
 
 const en = {
-  siteName: "Ishara",
-  siteTitle: "Ishara | Learn Kuwaiti sign language",
-  siteDescription: "Learn Kuwaiti sign language by topic, then quiz yourself.",
+  siteName: "Deaf Staff Bureau Reference",
+  siteTitle: "Civil Service Bureau reference for Deaf Kuwaitis (virtual)",
+  siteDescription: "A virtual reference that answers Deaf citizens in writing and Kuwaiti sign language.",
   skip: "Skip to content",
   mainNav: "Main",
   nav: { home: "Home", learn: "Learn", dictionary: "Dictionary", quiz: "Quiz" },
@@ -96,9 +96,9 @@ const en = {
 export type Messages = typeof en;
 
 const ar: Messages = {
-  siteName: "إشارة",
-  siteTitle: "إشارة | تعلّم لغة الإشارة الكويتية",
-  siteDescription: "تعلّم لغة الإشارة الكويتية حسب الموضوع، ثم اختبر نفسك.",
+  siteName: "مرجع ديوان الموظفين للصم",
+  siteTitle: "مرجع ديوان شؤون الموظفين لفئة الصم الكويتيين (افتراضي)",
+  siteDescription: "مرجع افتراضي يجيب المواطنين الصم كتابةً وبلغة الإشارة الكويتية.",
   skip: "انتقل إلى المحتوى",
   mainNav: "القائمة الرئيسية",
   nav: { home: "الرئيسية", learn: "تعلّم", dictionary: "القاموس", quiz: "اختبار" },
