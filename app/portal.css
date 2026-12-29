@@ -53,7 +53,6 @@ form.form { display: grid; gap: 18px; justify-items: start; }
 .sign-link button { position: absolute; inset-block-start: 14px; inset-inline-end: 14px; display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 22px; background: #fff; cursor: pointer; }
 .sign-link button:hover { border-color: var(--red); color: var(--red); }
 .sign-link button .icon { width: 22px; height: 22px; }
-.tag { display: block; width: fit-content; margin-block-start: 6px; padding: 0 10px; border-radius: 12px; background: var(--ochre); font-size: 0.875rem; }
 .sign-link-row a { flex-direction: row; align-items: center; padding: 12px 14px; padding-inline-end: 70px; }
 .sign-link-row .icon-tile { width: 44px; height: 44px; }
 .sign-link-row button { inset-block-start: calc(50% - 22px); }
@@ -133,6 +132,14 @@ form.form { display: grid; gap: 18px; justify-items: start; }
 .project { display: grid; align-content: start; gap: 6px; height: 100%; padding: 16px; border: 1px solid var(--line); border-radius: var(--radius); overflow-wrap: anywhere; }
 .project h4 { margin: 6px 0 0; }
 .project ul { padding-inline-start: 20px; list-style: disc; }
+
+/* Boss review */
+.review-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); gap: 14px; margin-block-start: 14px; }
+.review-card { display: grid; align-content: start; gap: 10px; height: 100%; padding: 18px; border: 1px solid var(--line); border-radius: var(--radius); overflow-wrap: anywhere; }
+.review-card .form { display: grid; gap: 12px; max-width: none; }
+.review-card h4 { margin: 0; }
+.review-updates { padding-inline-start: 20px; list-style: disc; }
+.review-news:empty { display: none; }
 
 @media (max-width: 960px) {
   .with-preview { grid-template-columns: minmax(0, 1fr); }

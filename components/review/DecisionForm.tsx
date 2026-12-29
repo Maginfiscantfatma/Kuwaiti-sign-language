@@ -1,0 +1,39 @@
+"use client";
+import { useState } from "react";
+import type { Locale } from "@/lib/i18n";
+import { getPortalText } from "@/lib/portalText";
+import type { Outcome } from "@/lib/review";
+import { Field } from "../portal/Field";
+
+/** A message with Accept and Reject. Rejecting needs a reason. */
+export function DecisionForm({ onDecide, lang }: { onDecide: (status: Outcome, message: string) => void; lang: Locale }) {
+  const t = getPortalText(lang).review;
+  const [message, setMessage] = useState("");
+  const [error, setError] = useState(false);
+
+  const decide = (status: Outcome) => {
+    const text = message.trim();
+    if (status === "rejected" && !text) return setError(true);
+    onDecide(status, text);
+  };
+  return (
+    <div className="form">
+      <Field label={t.message} hint={t.hint} error={error ? t.needReason : undefined}>
+        <textarea
+          dir="auto"
+          rows={2}
+          maxLength={400}
+          value={message}
+          onChange={(e) => {
+            setMessage(e.target.value);
+            setError(false);
+          }}
+        />
+      </Field>
+      <div className="actions">
+        <button type="button" className="btn btn-primary" onClick={() => decide("accepted")}>{t.accept}</button>
+        <button type="button" className="btn btn-plain" onClick={() => decide("rejected")}>{t.reject}</button>
+      </div>
+    </div>
+  );
+}

@@ -10,6 +10,8 @@ export function createStore<T>(
   key: string,
   empty: T,
   isValid: (value: unknown) => value is T,
+  /** Changes what an older version of the site saved into today's shape. */
+  upgrade: (raw: unknown) => unknown = (raw) => raw,
 ) {
   const listeners = new Set<() => void>();
   let cached: { value: T } | null = null;
@@ -19,7 +21,7 @@ export function createStore<T>(
     if (!cached) {
       let value = empty;
       try {
-        const raw: unknown = JSON.parse(storage().getItem(key) ?? "null");
+        const raw = upgrade(JSON.parse(storage().getItem(key) ?? "null"));
         if (isValid(raw)) value = raw;
       } catch {
         // Blocked or damaged storage: start from the empty value.

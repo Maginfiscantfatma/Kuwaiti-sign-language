@@ -6,10 +6,11 @@ import { isManager } from "@/lib/session";
 import { Blocked } from "./Blocked";
 import { useSignedIn } from "./SessionGate";
 
-export function ManagerGate({ active, lang, children }: { active?: boolean; lang: Locale; children: ReactNode }) {
+/** Lets only the manager through. Demo only: real protection comes with the database. */
+export function ManagerGate({ lang, children }: { lang: Locale; children: ReactNode }) {
   const citizen = useSignedIn();
   const t = getPortalText(lang);
-  if (active && !isManager(citizen)) {
+  if (!isManager(citizen)) {
     return (
       <Blocked title={t.managerOnly.title} text={t.managerOnly.text} href={`/${lang}/agencies`} action={t.agency.back} />
     );

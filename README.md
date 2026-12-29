@@ -4,7 +4,7 @@ A virtual demo of a Civil Service Bureau reference for Deaf citizens, in Arabic 
 
 **No sign is ever made up.** The site shows a Kuwaiti sign first. When there is none, it shows an Arabic Sign Language one and labels it as Arabic. For the trial only, an American Sign Language one comes last, with its own label. When there is none, the site says so. See `data/clips.ts` for how to add one.
 
-Sign in with any invented name and any 3 digits. Numbers 900 to 999 open the projects manager section. Numbers ending in 0 are not appointed yet.
+Sign in with any invented name and any 3 digits. Numbers 900 to 999 belong to the manager, who opens the review page to accept or reject requests and projects. Everyone else sees only their own. Numbers ending in 0 are not appointed yet.
 
 ## Run it
 

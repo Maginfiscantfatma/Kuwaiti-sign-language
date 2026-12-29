@@ -5,9 +5,11 @@ import { getPortalText } from "@/lib/portalText";
 import { addProject } from "@/lib/projects";
 import { ButtonLink } from "../ButtonLink";
 import { Field } from "./Field";
+import { useSignedIn } from "./SessionGate";
 
 export function ProjectForm({ lang }: { lang: Locale }) {
   const t = getPortalText(lang).projects;
+  const { id } = useSignedIn();
   const [name, setName] = useState("");
   const [goal, setGoal] = useState("");
   const [state, setState] = useState<"edit" | "error" | "sent">("edit");
@@ -15,7 +17,7 @@ export function ProjectForm({ lang }: { lang: Locale }) {
   const submit = (e: FormEvent) => {
     e.preventDefault();
     if (!name.trim() || !goal.trim()) return setState("error");
-    addProject(name.trim(), goal.trim());
+    addProject(id, name.trim(), goal.trim());
     setName("");
     setGoal("");
     setState("sent");

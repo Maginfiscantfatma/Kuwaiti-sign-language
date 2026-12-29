@@ -3,7 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { getMessages, type Locale } from "@/lib/i18n";
 import { getPortalText } from "@/lib/portalText";
-import { useCitizen } from "@/lib/session";
+import { isManager, useCitizen } from "@/lib/session";
 
 /** Shown after signing in. */
 export function NavLinks({ lang }: { lang: Locale }) {
@@ -14,10 +14,13 @@ export function NavLinks({ lang }: { lang: Locale }) {
 
   const agencies = `/${lang}/agencies`;
   const reference = `${agencies}/deaf-reference`;
+  const review = `${agencies}/review`;
+  const inReview = pathname === review;
   const inReference = pathname.startsWith(reference);
   const links = [
-    { href: agencies, label: t.agencies, current: pathname.startsWith(agencies) && !inReference },
+    { href: agencies, label: t.agencies, current: pathname.startsWith(agencies) && !inReference && !inReview },
     { href: reference, label: t.reference, current: inReference },
+    ...(isManager(citizen) ? [{ href: review, label: t.review, current: inReview }] : []),
   ];
   return (
     <nav className="nav" aria-label={getMessages(lang).mainNav}>

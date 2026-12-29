@@ -22,7 +22,6 @@ export type Agency = {
   id: string;
   name: Localized;
   icon: IconName;
-  managerOnly?: boolean;
   items: Item[];
 };
 
@@ -89,16 +88,15 @@ export const agencies: Agency[] = [
     id: "projects",
     name: say(["Projects for Deaf people", "متابعة المشاريع المخصصة لفئة الصم"]),
     icon: "clipboard",
-    managerOnly: true,
     items: [
       ...questions([
-        ["Who can open this section?", "من يحق له الاطلاع على هذا القسم؟", "Only the manager responsible for the projects.", "المدير المسؤول عن المشاريع فقط."],
+        ["Who can open this section?", "من يحق له الاطلاع على هذا القسم؟", "You see your own projects. Only the manager sees them all.", "ترى مشاريعك أنت فقط. المدير وحده يرى كل المشاريع."],
         ["How long does a review take?", "كم تستغرق دراسة المشروع؟", "A virtual review takes 10 working days.", "تستغرق الدراسة الافتراضية ١٠ أيام عمل."],
-        ["Can I edit a project under review?", "هل يمكن تعديل مشروع قيد المراجعة؟", "No. You can edit a project after it is accepted.", "لا. يمكن تعديل المشروع بعد قبوله."],
+        ["Can I update my project?", "هل يمكنني تحديث مشروعي؟", "Yes, after it is accepted. The name and goal stay as they were approved.", "نعم، بعد قبوله. يبقى الاسم والهدف كما تمت الموافقة عليهما."],
         ["Why might a project be rejected?", "لماذا قد يُرفض المشروع؟", "The reason is written beside each rejected project in “Track requests”.", "يُكتب سبب الرفض بجانب كل مشروع مرفوض في «متابعة الطلب»."],
       ]),
       tool("project-new", "request", "Request a new project for Deaf people", "تقديم طلب لإنشاء مشروع لفئة الصم"),
-      tool("project-edit", "request", "Edit and update an accepted project", "تعديل وإضافة تحديثات على بيانات مشروع مقبول"),
+      tool("project-edit", "request", "Add an update to an accepted project", "إضافة تحديث على مشروع مقبول"),
       tool("project-track", "request", "Track requests", "متابعة الطلب"),
       tool("project-done", "request", "Finished projects", "قائمة المشاريع التي تم الانتهاء منها"),
     ],
