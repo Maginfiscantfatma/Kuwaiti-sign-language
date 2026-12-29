@@ -2,7 +2,7 @@ import type { Localized } from "@/lib/i18n";
 import { num } from "@/lib/i18n";
 import { agencies } from "./agencies";
 
-/** What each level covers. There are words here only; the signs live in clips.ts. */
+/** What each level covers. There are words here only; the signs live in kuwaitiSteps.ts and clips.ts. */
 export type Term = { key: string; label: Localized };
 export type Level = { id: number; name: Localized; terms: Term[] };
 
@@ -10,6 +10,9 @@ const LETTERS = "ا ب ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق 
 
 const terms = (group: string, rows: [id: string, en: string, ar: string][]): Term[] =>
   rows.map(([id, en, ar]) => ({ key: `${group}:${id}`, label: { en, ar } }));
+
+/** The level that the times screen also shows. */
+export const TIME_LEVEL = 7;
 
 export const levels: Level[] = [
   {
@@ -69,6 +72,30 @@ export const levels: Level[] = [
       ["ready", "Is my request ready?", "هل طلبي جاهز؟"],
       ["repeat", "Please repeat", "أعد من فضلك"],
       ["understand", "I did not understand", "لم أفهم"],
+    ]),
+  },
+  {
+    id: TIME_LEVEL,
+    name: { en: "Times", ar: "الأوقات" },
+    terms: terms("time", [
+      ["time", "Time", "وقت"],
+      ["late", "Late", "متأخر"],
+      ["early", "Early", "مبكر"],
+      ["clock-hands", "Clock hands", "عقارب الساعة"],
+      ["seconds", "Seconds", "الثواني"],
+      ["minutes", "Minutes", "الدقائق"],
+      ["hour-1", "One hour", "ساعة"],
+      ["hour-2", "Two hours", "ساعتين"],
+      ["hour-3", "Three hours", "ثلاث ساعات"],
+      ["hour-4", "Four hours", "أربع ساعات"],
+      ["hour-5", "Five hours", "خمس ساعات"],
+      ["hour-6", "Six hours", "ست ساعات"],
+      ["dawn", "Dawn", "الفجر"],
+      ["sunrise", "Sunrise", "الشروق"],
+      ["morning", "Morning", "الصباح"],
+      ["noon", "Noon", "الظهر"],
+      ["afternoon", "Afternoon", "العصر"],
+      ["evening", "Evening", "المساء"],
     ]),
   },
 ];

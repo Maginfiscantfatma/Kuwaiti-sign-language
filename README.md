@@ -26,7 +26,8 @@ Open http://localhost:3000.
 - `app/[lang]` – the screens. `lang` is `en` or `ar`.
 - `components` – the reusable pieces the screens are built from.
 - `data/agencies.ts` – the 17 virtual agencies with their questions, answers and requests.
-- `data/levels.ts` – the six sign language levels.
+- `data/levels.ts` – the seven sign language levels.
+- `data/kuwaitiSteps.ts` – Kuwaiti letters and times explained in words, in both languages.
 - `data/clips.ts` – Kuwaiti signs, and Arabic signs that stand in for missing ones.
 - `lib/portalText.ts` – text for these screens in both languages.
 - `app/[lang]/samples`, `learn`, `dictionary`, `quiz` – the older practice screens. Nothing links to them, because their signs are made up.

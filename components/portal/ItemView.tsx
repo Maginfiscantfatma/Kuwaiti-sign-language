@@ -11,12 +11,14 @@ import { RequestView } from "./RequestView";
 import { ResultsView } from "./ResultsView";
 import { Speller } from "./Speller";
 import { StaffAnswer } from "./StaffAnswer";
+import { TimesView } from "./TimesView";
 
 /** Picks what to show for a question or request. */
 export function ItemView({ agency, item, lang }: { agency: Agency; item: Item; lang: Locale }) {
   const label = item.label[lang];
   switch (item.tool) {
     case "levels": return <LevelBrowser lang={lang} />;
+    case "times": return <TimesView lang={lang} />;
     case "speller": return <Speller lang={lang} />;
     case "test": return <AbilityTest lang={lang} />;
     case "results": return <ResultsView lang={lang} />;

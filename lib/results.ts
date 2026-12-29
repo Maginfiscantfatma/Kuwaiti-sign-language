@@ -1,4 +1,7 @@
 "use client";
+import { americanSigns } from "@/data/americanSigns";
+import { findSignMedia } from "@/data/clips";
+import { kuwaitiSteps } from "@/data/kuwaitiSteps";
 import { findLevel, levels, type Term } from "@/data/levels";
 import { useSaved } from "./api";
 import { createStore, isRecord } from "./browserStore";
@@ -6,6 +9,9 @@ import { shuffle } from "./quiz";
 
 export const PASS = 60;
 const MAX_QUESTIONS = 10;
+const OPTIONS = 4;
+
+const hasSign = (key: string) => kuwaitiSteps.has(key) || americanSigns.has(key) || findSignMedia(key) !== undefined;
 
 export type Attempt = { level: number; score: number; at: number };
 
@@ -36,12 +42,15 @@ export const useTestRun = run.use;
 export const setTestRun = run.set;
 
 export function startTest(citizenId: string, levelId: number) {
-  const pool = (findLevel(levelId) ?? levels[0]).terms.map((t: Term) => t.key);
+  const all = (findLevel(levelId) ?? levels[0]).terms.map((t: Term) => t.key);
+  // Leave out words without a sign, unless the whole level is still waiting for its signs.
+  const signed = all.filter(hasSign);
+  const pool = signed.length >= OPTIONS ? signed : all;
   const questions = shuffle(pool)
     .slice(0, MAX_QUESTIONS)
     .map((answer) => ({
       answer,
-      options: shuffle([answer, ...shuffle(pool.filter((k) => k !== answer)).slice(0, 3)]),
+      options: shuffle([answer, ...shuffle(pool.filter((k) => k !== answer)).slice(0, OPTIONS - 1)]),
     }));
   run.set({ citizenId, level: levelId, questions, picks: [], index: 0 });
 }

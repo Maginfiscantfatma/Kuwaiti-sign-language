@@ -2,7 +2,8 @@
  * Sign recordings and pictures.
  *
  * RULES
- * - Kuwaiti Sign Language always comes first.
+ * - Kuwaiti Sign Language always comes first: a recording here, or the written
+ *   explanation in kuwaitiSteps.ts.
  * - When there is no Kuwaiti sign, Arabic Sign Language may stand in. The site
  *   labels it as Arabic, not Kuwaiti.
  * - Never draw, guess or generate a sign. Every entry needs a real source that
@@ -19,6 +20,7 @@
  *   item:<agency id>:<item id>    the question or request
  *   answer:<agency id>:<item id>  the answer or request status
  *   letter:<letter>  number:<0-10>  pronoun:<id>  job:<id>  phrase:<id>
+ *   time:<id>
  */
 export type SignMedia = { src: string; credit: string };
 type SignList = Record<string, SignMedia | undefined>;

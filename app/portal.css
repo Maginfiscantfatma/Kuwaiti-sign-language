@@ -43,6 +43,9 @@ form.form { display: grid; gap: 18px; justify-items: start; }
 
 .sign-media { margin: 0; border: 1px solid var(--line); }
 .sign-media img { display: block; width: 100%; height: min(300px, 60vw); object-fit: contain; background: #fff; }
+.sign-steps { padding-block-start: 18px; }
+.sign-steps > svg { display: block; width: 40px; height: 40px; margin-inline: 14px; color: var(--red); }
+.sign-steps > p { margin: 10px 14px; font-size: 1.15rem; line-height: 1.8; }
 .sign-media figcaption { display: grid; justify-items: start; gap: 4px; padding: 12px 14px; font-size: 0.95rem; color: var(--muted); overflow-wrap: anywhere; }
 .sign-language { padding: 2px 12px; border-radius: 14px; color: var(--ink); }
 .sign-language-arabic { background: var(--ochre); }
@@ -78,7 +81,7 @@ form.form { display: grid; gap: 18px; justify-items: start; }
 .tool > * { width: 100%; }
 .tool > .btn { width: auto; }
 .notice { max-width: 75ch; padding: 12px 16px; border-radius: 10px; background: #fdf1d6; }
-.level-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.level-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
 .level { display: grid; justify-items: start; align-content: start; gap: 2px; padding: 16px; border: 2px solid var(--line); border-radius: var(--radius); background: #fff; text-align: start; cursor: pointer; }
 .level:hover:enabled { border-color: var(--red); }
 .level[aria-pressed="true"] { border-color: var(--red); background: var(--tint); }

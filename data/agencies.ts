@@ -6,7 +6,7 @@ import type { Localized } from "@/lib/i18n";
 import type { IconName } from "@/components/Icon";
 
 export type Tool =
-  | "levels" | "speller" | "test" | "results"
+  | "levels" | "times" | "speller" | "test" | "results"
   | "hired" | "job" | "salary" | "retirement" | "bonus" | "profile"
   | "project-new" | "project-edit" | "project-track" | "project-done";
 
@@ -54,6 +54,7 @@ export const agencies: Agency[] = [
     icon: "hand",
     items: [
       tool("levels", "question", "Sign language reference for Deaf people", "مرجع لغة الإشارة لفئة الصم"),
+      tool("times", "question", "Times in sign language", "الأوقات بلغة الإشارة"),
       tool("speller", "question", "Spell a word in the Kuwaiti sign alphabet", "تحويل الكلمة إلى تهجئة بأبجدية لغة الإشارة الكويتية"),
       tool("test", "question", "Kuwaiti sign language ability test", "اختبار قدرات لغة الإشارة الكويتية"),
       tool("results", "question", "Results and progress", "النتائج ومتابعة التقدم"),

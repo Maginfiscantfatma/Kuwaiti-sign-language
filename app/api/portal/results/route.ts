@@ -1,3 +1,4 @@
+import { levels } from "@/data/levels";
 import type { Attempt } from "@/lib/results";
 import { db, rows } from "@/lib/server/db";
 import { ApiError, bodyOf, reply } from "@/lib/server/http";
@@ -18,7 +19,7 @@ export const GET = (request: Request) =>
 export const POST = (request: Request) =>
   reply(request, async ({ id }) => {
     const { level, score } = await bodyOf(request);
-    if (!isWhole(level, 1, 6) || !isWhole(score, 0, 100)) throw new ApiError(400, "Bad result");
+    if (!isWhole(level, 1, levels.length) || !isWhole(score, 0, 100)) throw new ApiError(400, "Bad result");
     const result = { virtual_number: id, level, score };
     return toAttempt(rows<Row>(await db().from("test_results").insert(result).select(COLUMNS).single()));
   });
