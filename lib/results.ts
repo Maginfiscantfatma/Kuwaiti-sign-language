@@ -1,5 +1,6 @@
 "use client";
 import { findLevel, levels, type Term } from "@/data/levels";
+import { useSaved } from "./api";
 import { createStore, isRecord } from "./browserStore";
 import { shuffle } from "./quiz";
 
@@ -7,15 +8,9 @@ export const PASS = 60;
 const MAX_QUESTIONS = 10;
 
 export type Attempt = { level: number; score: number; at: number };
-type Results = Record<string, Attempt[]>;
 
-const results = createStore<Results>("local", "portal-results", {}, (v): v is Results =>
-  isRecord(v) && Object.values(v).every(Array.isArray),
-);
-
-const NO_ATTEMPTS: Attempt[] = [];
-
-export const useAttempts = (citizenId: string) => results.use()?.[citizenId] ?? NO_ATTEMPTS;
+/** Your saved results, oldest first. */
+export const useAttempts = (citizenId: string) => useSaved<Attempt[]>("results", citizenId);
 
 export const bestScore = (attempts: Attempt[], level: number) =>
   attempts.filter((a) => a.level === level).reduce<number | null>((best, a) => Math.max(best ?? 0, a.score), null);
@@ -51,10 +46,8 @@ export function startTest(citizenId: string, levelId: number) {
   run.set({ citizenId, level: levelId, questions, picks: [], index: 0 });
 }
 
-export function finishTest(test: TestRun) {
-  const right = test.questions.filter((q, i) => q.answer === test.picks[i]).length;
-  const attempt = { level: test.level, score: Math.round((right / test.questions.length) * 100), at: Date.now() };
-  const all = results.get();
-  results.set({ ...all, [test.citizenId]: [...(all[test.citizenId] ?? []), attempt] });
-  run.set(false);
+/** The result of a finished test, out of 100. */
+export function scoreOf({ level, questions, picks }: TestRun) {
+  const right = questions.filter((q, i) => q.answer === picks[i]).length;
+  return { level, score: Math.round((right / questions.length) * 100) };
 }

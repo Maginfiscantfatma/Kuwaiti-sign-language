@@ -131,14 +131,14 @@ form.form { display: grid; gap: 18px; justify-items: start; }
 .project-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 14px; margin-block-start: 14px; }
 .project { display: grid; align-content: start; gap: 6px; height: 100%; padding: 16px; border: 1px solid var(--line); border-radius: var(--radius); overflow-wrap: anywhere; }
 .project h4 { margin: 6px 0 0; }
-.project ul { padding-inline-start: 20px; list-style: disc; }
+.load-failed { display: grid; justify-items: start; gap: 12px; }
+.project-updates { padding-inline-start: 20px; list-style: disc; }
 
 /* Boss review */
 .review-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); gap: 14px; margin-block-start: 14px; }
 .review-card { display: grid; align-content: start; gap: 10px; height: 100%; padding: 18px; border: 1px solid var(--line); border-radius: var(--radius); overflow-wrap: anywhere; }
 .review-card .form { display: grid; gap: 12px; max-width: none; }
 .review-card h4 { margin: 0; }
-.review-updates { padding-inline-start: 20px; list-style: disc; }
 .review-news:empty { display: none; }
 
 @media (max-width: 960px) {

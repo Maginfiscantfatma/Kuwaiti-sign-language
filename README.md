@@ -8,10 +8,16 @@ Sign in with any invented name and any 3 digits. Numbers 900 to 999 belong to th
 
 ## Run it
 
+1. Copy `.env.example` to `.env.local`.
+2. In Supabase, open Project Settings, then API Keys. Copy the **secret key** into `SUPABASE_SECRET_KEY`. Never commit it or show it to anyone.
+3. Run:
+
 ```
 npm install
 npm run dev
 ```
+
+**Do not put this online yet.** Sign in is only a demo, so anyone can claim any number, including the manager’s. `whoIs` in `lib/server/http.ts` is the one place to change when real sign in is ready.
 
 Open http://localhost:3000.
 
@@ -26,6 +32,8 @@ Open http://localhost:3000.
 - `app/[lang]/samples`, `learn`, `dictionary`, `quiz` – the older practice screens. Nothing links to them, because their signs are made up.
 - `data/signs.ts` – topics and signs. Each sign is a hand shape, a place and a movement; the drawing and the instructions both come from these.
 - `lib/i18n.ts` – all interface text in both languages.
+- `app/api/portal` – saves and loads requests, projects, test results and staff details in Supabase. Only the server talks to the database.
+- `lib/api.ts` – how the screens call those routes.
 - `app/api/asl` – American signs for the trial, from [Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:ASL_numbers). `data/americanSigns.ts` lists them. Use `/api/asl?key=number:5` for one sign.
 - `app/api/kuwait-now` – the time and weather in Kuwait City, from [Open-Meteo](https://open-meteo.com/) (free for non-commercial use, CC BY 4.0).
 - `proxy.ts` – sends visitors to their language.

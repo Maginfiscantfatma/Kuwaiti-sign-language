@@ -17,6 +17,3 @@ export const signOut = () => store.set(false);
 /** Turns Arabic-Indic digits into 0-9. */
 export const plainDigits = (text: string) =>
   text.replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x0660));
-
-/** Virtual numbers from 900 to 999 belong to the projects manager. */
-export const isManager = (citizen: Citizen) => citizen.id.startsWith("9");

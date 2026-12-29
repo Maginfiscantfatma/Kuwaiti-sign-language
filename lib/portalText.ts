@@ -64,7 +64,6 @@ const en = {
     reference: "Request number",
     send: "Send the request",
     sendAgain: "Send it again",
-    message: "Message from the manager:",
     states: {
       none: "You have not sent this request yet.",
       review: "We received your request. It is under review.",
@@ -146,6 +145,12 @@ const en = {
     } as Record<ProjectStatus, string>,
     track: "Open “Track requests”",
   },
+  saving: {
+    loading: "Loading…",
+    loadFailed: "The saved data did not load. Check your connection and try again.",
+    retry: "Try again",
+    saveFailed: "It was not saved. Check your connection and try again.",
+  },
   review: {
     title: "Review requests and projects",
     intro: "Read each one, then accept or reject it. The sender sees your message.",
@@ -160,7 +165,7 @@ const en = {
     accept: "Accept",
     reject: "Reject",
     finish: "Mark as finished",
-    standard: { en: "It was accepted. Thank you.", ar: "تم القبول. شكراً لك." },
+    standard: "It was accepted. Thank you.",
     accepted: (name: string) => `Accepted: ${name}`,
     rejected: (name: string) => `Rejected: ${name}`,
     finished: (name: string) => `Marked as finished: ${name}`,
@@ -227,7 +232,6 @@ const ar: PortalText = {
     reference: "رقم الطلب",
     send: "قدّم الطلب",
     sendAgain: "قدّمه مرة أخرى",
-    message: "رسالة المدير:",
     states: {
       none: "لم تقدّم هذا الطلب بعد.",
       review: "استلمنا طلبك، وهو قيد المراجعة.",
@@ -304,6 +308,12 @@ const ar: PortalText = {
     states: { review: "قيد المراجعة والدراسة", accepted: "مقبولة", rejected: "مرفوضة", done: "منتهية" },
     track: "افتح «متابعة الطلب»",
   },
+  saving: {
+    loading: "جارٍ التحميل…",
+    loadFailed: "تعذّر تحميل البيانات المحفوظة. تأكد من الاتصال ثم حاول مرة أخرى.",
+    retry: "حاول مرة أخرى",
+    saveFailed: "لم يتم الحفظ. تأكد من الاتصال ثم حاول مرة أخرى.",
+  },
   review: {
     title: "مراجعة الطلبات والمشاريع",
     intro: "اقرأ كل طلب ثم اقبله أو ارفضه. تظهر رسالتك لمقدّم الطلب.",
@@ -318,7 +328,7 @@ const ar: PortalText = {
     accept: "قبول",
     reject: "رفض",
     finish: "تم الانتهاء منه",
-    standard: { en: "It was accepted. Thank you.", ar: "تم القبول. شكراً لك." },
+    standard: "تم القبول. شكراً لك.",
     accepted: (name) => `تم القبول: ${name}`,
     rejected: (name) => `تم الرفض: ${name}`,
     finished: (name) => `تم الانتهاء: ${name}`,

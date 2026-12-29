@@ -1,12 +1,12 @@
 "use client";
 import type { ReactNode } from "react";
 import type { Locale } from "@/lib/i18n";
+import { isManager } from "@/lib/people";
 import { getPortalText } from "@/lib/portalText";
-import { isManager } from "@/lib/session";
 import { Blocked } from "./Blocked";
 import { useSignedIn } from "./SessionGate";
 
-/** Lets only the manager through. Demo only: real protection comes with the database. */
+/** Lets only the manager through. The server checks this again before it sends any data. */
 export function ManagerGate({ lang, children }: { lang: Locale; children: ReactNode }) {
   const citizen = useSignedIn();
   const t = getPortalText(lang);

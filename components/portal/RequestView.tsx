@@ -1,22 +1,40 @@
 "use client";
+import { useSave } from "@/lib/api";
 import type { Locale } from "@/lib/i18n";
 import { getPortalText } from "@/lib/portalText";
-import { referenceOf, useRequest } from "@/lib/requests";
+import { referenceOf, useMyRequests } from "@/lib/requests";
 import { AnswerView } from "./AnswerView";
+import { BossMessage } from "./BossMessage";
+import { Loaded } from "./Loaded";
+import { SaveFailed } from "./SaveFailed";
 import { useSignedIn } from "./SessionGate";
 
 export function RequestView({ agencyId, itemId, label, lang }: { agencyId: string; itemId: string; label: string; lang: Locale }) {
   const { id } = useSignedIn();
-  const { request, send } = useRequest(id, `${agencyId}:${itemId}`);
+  const saved = useMyRequests(id);
+  const { save, busy, failed } = useSave(id, "requests");
+  const key = `${agencyId}:${itemId}`;
   const t = getPortalText(lang).request;
   return (
-    <AnswerView clipKey={`answer:${agencyId}:${itemId}`} label={label} heading={t.status} lang={lang}>
-      <p className="answer-main" role="status">{t.states[request?.status ?? "none"]}</p>
-      {request?.message && <p><strong>{t.message}</strong> <bdi>{request.message[lang]}</bdi></p>}
-      {request && <p className="muted">{t.reference}: <bdi>{referenceOf(request)}</bdi></p>}
-      {(!request || request.status === "rejected") && (
-        <button type="button" className="btn btn-primary" onClick={send}>{request ? t.sendAgain : t.send}</button>
-      )}
+    <AnswerView clipKey={`answer:${key}`} label={label} heading={t.status} lang={lang}>
+      <Loaded from={saved} lang={lang}>
+        {(requests) => {
+          const request = requests.find((r) => r.key === key);
+          return (
+            <>
+              <p className="answer-main" role="status">{t.states[request?.status ?? "none"]}</p>
+              {request && <BossMessage status={request.status} message={request.message} lang={lang} />}
+              {request && <p className="muted">{t.reference}: <bdi>{referenceOf(request)}</bdi></p>}
+              {(!request || request.status === "rejected") && (
+                <button type="button" className="btn btn-primary" disabled={busy} onClick={() => save("POST", "requests", { key })}>
+                  {request ? t.sendAgain : t.send}
+                </button>
+              )}
+              <SaveFailed show={failed} lang={lang} />
+            </>
+          );
+        }}
+      </Loaded>
     </AnswerView>
   );
 }

@@ -1,11 +1,15 @@
 "use client";
 import { useRef, useState } from "react";
 import { findAgency, findItem } from "@/data/agencies";
+import { useSave } from "@/lib/api";
 import { num, type Locale } from "@/lib/i18n";
 import { getPortalText } from "@/lib/portalText";
-import { decideProject, finishProject, useProjects } from "@/lib/projects";
-import { decideRequest, referenceOf, useRequests, type SentRequest } from "@/lib/requests";
-import { typed, type Decision, type Outcome } from "@/lib/review";
+import { useProjects } from "@/lib/projects";
+import { referenceOf, useWaitingRequests, type SentRequest } from "@/lib/requests";
+import type { Outcome } from "@/lib/review";
+import { Loaded } from "../portal/Loaded";
+import { ProjectUpdates } from "../portal/ProjectUpdates";
+import { SaveFailed } from "../portal/SaveFailed";
 import { useSignedIn } from "../portal/SessionGate";
 import { DecisionForm } from "./DecisionForm";
 import { ReviewCard } from "./ReviewCard";
@@ -16,22 +20,20 @@ export function ReviewBoard({ lang }: { lang: Locale }) {
   const { id: bossId } = useSignedIn();
   const text = getPortalText(lang);
   const t = text.review;
+  const requests = useWaitingRequests(bossId);
+  const projects = useProjects(bossId);
+  const saveRequest = useSave(bossId, "requests");
+  const saveProject = useSave(bossId, "projects");
+  const busy = saveRequest.busy || saveProject.busy;
   const [news, setNews] = useState("");
   const newsRef = useRef<HTMLParagraphElement>(null);
 
-  const requests = useRequests().filter((r) => r.status === "review");
-  const projects = useProjects();
-  const waiting = projects.filter((p) => p.status === "review");
-  const running = projects.filter((p) => p.status === "accepted");
-
   // The card disappears after a decision, so the result is announced here instead.
-  const announce = (message: string) => {
-    setNews(message);
+  const change = async (kind: typeof saveRequest, path: string, body: object, done: string) => {
+    setNews("");
+    if (!(await kind.save("PATCH", path, body))) return;
+    setNews(done);
     requestAnimationFrame(() => newsRef.current?.focus());
-  };
-  const decide = (save: (decision: Decision) => void, name: string) => (status: Outcome, message: string) => {
-    save({ status, message: message ? typed(message) : t.standard, reviewedBy: bossId });
-    announce(t[status](name));
   };
   const nameOf = ({ key }: SentRequest) => {
     const [agencyId, itemId] = key.split(":");
@@ -42,54 +44,69 @@ export function ReviewBoard({ lang }: { lang: Locale }) {
   return (
     <div className="tool">
       <p ref={newsRef} tabIndex={-1} role="status" className="saved review-news">{news}</p>
+      <SaveFailed show={saveRequest.failed || saveProject.failed} lang={lang} />
 
-      <ReviewSection title={t.requests(num(requests.length, lang))} empty={requests.length ? undefined : t.nothing}>
-        {requests.map((r) => {
-          const { agency, item } = nameOf(r);
+      <Loaded from={requests} lang={lang}>
+        {(waiting) => (
+          <ReviewSection title={t.requests(num(waiting.length, lang))} empty={waiting.length ? undefined : t.nothing}>
+            {waiting.map((r) => {
+              const { agency, item } = nameOf(r);
+              const decide = (status: Outcome, message: string) =>
+                change(saveRequest, `requests/${r.id}`, { status, message }, t[status](item));
+              return (
+                <ReviewCard key={r.id} title={item} submitter={r.citizenId} sentAt={r.sentAt} lang={lang}>
+                  <p>{agency}</p>
+                  <p className="muted">{text.request.reference}: <bdi>{referenceOf(r)}</bdi></p>
+                  <DecisionForm busy={busy} onDecide={decide} lang={lang} />
+                </ReviewCard>
+              );
+            })}
+          </ReviewSection>
+        )}
+      </Loaded>
+
+      <Loaded from={projects} lang={lang}>
+        {(all) => {
+          const waiting = all.filter((p) => p.status === "review");
+          const running = all.filter((p) => p.status === "accepted");
           return (
-            <ReviewCard key={r.id} title={item} submitter={r.citizenId} sentAt={r.sentAt} lang={lang}>
-              <p>{agency}</p>
-              <p className="muted">{text.request.reference}: <bdi>{referenceOf(r)}</bdi></p>
-              <DecisionForm onDecide={decide((d) => decideRequest(r.id, d), item)} lang={lang} />
-            </ReviewCard>
+            <>
+              <ReviewSection title={t.projects(num(waiting.length, lang))} empty={waiting.length ? undefined : t.nothing}>
+                {waiting.map((p) => (
+                  <ReviewCard key={p.id} title={p.name} submitter={p.submittedBy} lang={lang}>
+                    <p dir="auto">{p.goal}</p>
+                    <DecisionForm
+                      busy={busy}
+                      onDecide={(status, message) =>
+                        change(saveProject, `projects/${p.id}`, { status, message }, t[status](p.name))
+                      }
+                      lang={lang}
+                    />
+                  </ReviewCard>
+                ))}
+              </ReviewSection>
+              <ReviewSection title={t.running(num(running.length, lang))} empty={running.length ? undefined : text.projects.none}>
+                {running.map((p) => (
+                  <ReviewCard key={p.id} title={p.name} submitter={p.submittedBy} lang={lang}>
+                    <p dir="auto">{p.goal}</p>
+                    <ProjectUpdates updates={p.updates} lang={lang} />
+                    <div className="actions">
+                      <button
+                        type="button"
+                        className="btn btn-plain"
+                        disabled={busy}
+                        onClick={() => change(saveProject, `projects/${p.id}`, { status: "done" }, t.finished(p.name))}
+                      >
+                        {t.finish}
+                      </button>
+                    </div>
+                  </ReviewCard>
+                ))}
+              </ReviewSection>
+            </>
           );
-        })}
-      </ReviewSection>
-
-      <ReviewSection title={t.projects(num(waiting.length, lang))} empty={waiting.length ? undefined : t.nothing}>
-        {waiting.map((p) => (
-          <ReviewCard key={p.id} title={p.name[lang]} submitter={p.submittedBy} lang={lang}>
-            <p dir="auto">{p.goal[lang]}</p>
-            <DecisionForm onDecide={decide((d) => decideProject(p.id, d), p.name[lang])} lang={lang} />
-          </ReviewCard>
-        ))}
-      </ReviewSection>
-
-      <ReviewSection title={t.running(num(running.length, lang))} empty={running.length ? undefined : text.projects.none}>
-        {running.map((p) => (
-          <ReviewCard key={p.id} title={p.name[lang]} submitter={p.submittedBy} lang={lang}>
-            <p dir="auto">{p.goal[lang]}</p>
-            {p.updates.length > 0 && (
-              <>
-                <h4>{text.projects.updates}</h4>
-                <ul className="review-updates">{p.updates.map((u, i) => <li key={i} dir="auto">{u[lang]}</li>)}</ul>
-              </>
-            )}
-            <div className="actions">
-              <button
-                type="button"
-                className="btn btn-plain"
-                onClick={() => {
-                  finishProject(p.id);
-                  announce(t.finished(p.name[lang]));
-                }}
-              >
-                {t.finish}
-              </button>
-            </div>
-          </ReviewCard>
-        ))}
-      </ReviewSection>
+        }}
+      </Loaded>
     </div>
   );
 }

@@ -2,8 +2,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { getMessages, type Locale } from "@/lib/i18n";
+import { isManager } from "@/lib/people";
 import { getPortalText } from "@/lib/portalText";
-import { isManager, useCitizen } from "@/lib/session";
+import { useCitizen } from "@/lib/session";
 
 /** Shown after signing in. */
 export function NavLinks({ lang }: { lang: Locale }) {
