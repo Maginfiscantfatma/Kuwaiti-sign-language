@@ -4,7 +4,7 @@ import { levels } from "@/data/levels";
 import { num, type Locale } from "@/lib/i18n";
 import { getPortalText } from "@/lib/portalText";
 import { ButtonLink } from "../ButtonLink";
-import { SignStage } from "./SignStage";
+import { SignReveal } from "./SignReveal";
 
 /** Six levels. Each one lists its words, and each word opens its sign. */
 export function LevelBrowser({ lang }: { lang: Locale }) {
@@ -29,7 +29,7 @@ export function LevelBrowser({ lang }: { lang: Locale }) {
       <div className="stage-and-list">
         <div>
           <h3 className="term-title">{term.label[lang]}</h3>
-          <SignStage clipKey={term.key} label={term.label[lang]} lang={lang} />
+          <SignReveal key={term.key} clipKey={term.key} label={term.label[lang]} lang={lang} />
         </div>
         <div>
           <h3>{t.pick}</h3>

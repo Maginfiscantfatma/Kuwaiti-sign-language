@@ -4,7 +4,7 @@ import { num, type Locale } from "@/lib/i18n";
 import { getPortalText } from "@/lib/portalText";
 import { toLetters } from "@/lib/spelling";
 import { Field } from "./Field";
-import { SignStage } from "./SignStage";
+import { SignReveal } from "./SignReveal";
 
 /** Splits a word into letters and shows the sign for each one. */
 export function Speller({ lang }: { lang: Locale }) {
@@ -44,7 +44,7 @@ export function Speller({ lang }: { lang: Locale }) {
           <div className="speller-stage">
             <p className="muted">{t.letter(num(index + 1, lang), num(letters.length, lang))}</p>
             <h3 className="term-title" lang="ar">{letters[index]}</h3>
-            <SignStage clipKey={`letter:${letters[index]}`} label={letters[index]} lang={lang} />
+            <SignReveal key={index} clipKey={`letter:${letters[index]}`} label={letters[index]} lang={lang} />
           </div>
         </>
       )}

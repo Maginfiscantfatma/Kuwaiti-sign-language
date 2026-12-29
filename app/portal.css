@@ -28,7 +28,11 @@ form.form { display: grid; gap: 18px; justify-items: start; }
 .preview { position: sticky; top: 24px; display: grid; gap: 12px; min-height: 340px; padding: 16px; border-radius: 20px; background: var(--tint); }
 .preview-title { font: 600 1.1rem/1.4 var(--font-heading), sans-serif; }
 .preview-idle { align-self: center; text-align: center; color: var(--muted); }
-.preview-close { display: none; }
+.preview-hint { display: none; margin-block-end: 14px; }
+.sign-reveal { display: inline-flex; align-items: center; gap: 10px; justify-self: start; }
+.sign-reveal, .sign-link button { touch-action: manipulation; user-select: none; }
+.sign-open { display: grid; justify-items: start; gap: 12px; }
+.sign-open .sign-stage { width: 100%; }
 
 .sign-stage { overflow: hidden; border-radius: 16px; background: #fff; }
 .sign-stage video { display: block; width: 100%; max-height: 420px; background: #000; }
@@ -146,7 +150,7 @@ form.form { display: grid; gap: 18px; justify-items: start; }
   .preview { display: none; }
   .preview.is-open { position: fixed; z-index: 4; inset: auto 0 0; display: grid; max-height: 80dvh; overflow: auto; border-radius: 20px 20px 0 0; box-shadow: 0 -8px 40px #24161866; }
   .preview.is-open .sign-stage-empty svg { width: 90px; }
-  .preview-close { display: inline-flex; }
+  .preview-hint { display: block; }
 }
 @media (max-width: 760px) {
   .login-card { justify-self: stretch; max-width: none; }
