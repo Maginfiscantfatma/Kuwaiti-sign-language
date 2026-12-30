@@ -3,6 +3,7 @@ import { findLevel, levelBefore, levels, type Term } from "@/data/levels";
 import { useSaved } from "./api";
 import { createStore, isRecord } from "./browserStore";
 import { shuffle } from "./quiz";
+import type { Sender } from "./review";
 
 export const PASS = 60;
 const MAX_QUESTIONS = 10;
@@ -10,8 +11,13 @@ const OPTIONS = 4;
 
 export type Attempt = { level: number; score: number; at: number };
 
+/** Someone's result, for the manager. */
+export type PersonAttempt = Attempt & { id: number; citizenId: string; from: Sender };
+
 /** Your saved results, oldest first. */
 export const useAttempts = (citizenId: string) => useSaved<Attempt[]>("results", citizenId);
+/** Everyone's. The server sends this to the manager only. */
+export const useAllAttempts = (bossId: string) => useSaved<PersonAttempt[]>("results?view=all", bossId);
 
 export const bestScore = (attempts: Attempt[], level: number) =>
   attempts.filter((a) => a.level === level).reduce<number | null>((best, a) => Math.max(best ?? 0, a.score), null);

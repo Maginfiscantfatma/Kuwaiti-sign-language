@@ -24,7 +24,7 @@ export function ItemView({ agency, item, lang }: { agency: Agency; item: Item; l
     case "results": return <ResultsView lang={lang} />;
     case "project-new": return <ProjectForm lang={lang} />;
     case "project-edit": return <ProjectEditor lang={lang} />;
-    case "project-track": return <ProjectList statuses={["review", "accepted", "rejected"]} lang={lang} />;
+    case "project-track": return <ProjectList statuses={["review", "accepted", "rejected", "withdrawn"]} lang={lang} />;
     case "project-done": return <ProjectList statuses={["done"]} lang={lang} />;
     case undefined: break;
     default: return <StaffAnswer tool={item.tool} label={label} lang={lang} />;

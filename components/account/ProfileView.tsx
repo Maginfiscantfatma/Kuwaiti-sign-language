@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { departmentName, type Details } from "@/lib/account";
+import { CITIZEN, departmentName, type Details } from "@/lib/account";
 import type { Locale } from "@/lib/i18n";
 import { getPortalText } from "@/lib/portalText";
 import { SignOutButton } from "../portal/SignOutButton";
@@ -8,7 +8,7 @@ import { DeleteAccount } from "./DeleteAccount";
 import { DetailsForm } from "./DetailsForm";
 import { PasswordForm } from "./PasswordForm";
 
-export type Profile = Details & { id: string; email: string };
+export type Profile = Details & { id: string; email: string; boss: boolean };
 type Panel = "none" | "details" | "password" | "remove";
 
 /** Everything the person gave at sign up, with the ways to change it, log out or leave. */
@@ -25,12 +25,14 @@ export function ProfileView({ profile, lang }: { profile: Profile; lang: Locale 
     setNews(message);
   };
 
-  const { name, email, department, dob, phone, id } = profile;
+  const { name, email, department, dob, phone, id, boss } = profile;
+  const role = boss ? "manager" : department === CITIZEN ? "citizen" : "employee";
   const birthday = new Date(`${dob}T00:00Z`).toLocaleDateString(lang === "ar" ? "ar-KW-u-nu-arab" : "en-GB", { dateStyle: "long", timeZone: "UTC" });
   const list = [
     [t.name, name],
     [t.email, email],
     [t.password, t.hidden],
+    [t.role, t.roles[role]],
     [t.department, departmentName(department)[lang]],
     [t.dob, birthday],
     [t.phone, phone],

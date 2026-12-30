@@ -227,3 +227,29 @@ form.form { display: grid; gap: 18px; justify-items: start; }
 .cartoon-arm.is-down { transform: translateY(120px); }
 @keyframes beat-a { 0%, 100% { transform: translateY(0); } 45% { transform: translateY(-5px); } }
 @keyframes beat-b { 0%, 100% { transform: translateY(0); } 45% { transform: translateY(-5px); } }
+
+/* Requests and the manager's page */
+.sent-text { white-space: pre-line; overflow-wrap: anywhere; }
+.review-card h2 { font-size: 1.2rem; }
+.review-card h3 { margin: 0; }
+.review-card .confirm { margin: 0; }
+.status { justify-self: start; padding: 2px 12px; border: 1px solid var(--line); border-radius: 14px; font-weight: 600; white-space: nowrap; }
+.status-review { background: #fdf1d6; }
+.status-accepted, .status-done { background: var(--green-tint); }
+.status-rejected { background: var(--tint); color: var(--red-deep); }
+.status-withdrawn { color: var(--muted); }
+.sender { display: grid; }
+.review-choices { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px 28px; }
+.choices { display: flex; flex-wrap: wrap; gap: 6px; }
+.choice { min-height: 44px; padding: 6px 16px; border: 1px solid var(--line); border-radius: 10px; background: #fff; font-weight: 600; cursor: pointer; }
+.choice:hover { border-color: var(--red); }
+.choice[aria-pressed="true"] { border-color: var(--red); background: var(--red); color: #fff; }
+.status-filter { max-width: 280px; }
+.table-scroll { position: relative; overflow-x: auto; }
+.review-table { width: 100%; min-width: 760px; }
+.review-table td { vertical-align: top; }
+.table-more > td { background: var(--tint); }
+.table-more .review-card { max-width: 560px; background: #fff; }
+.charts { display: grid; gap: 36px; }
+.chart-plain { padding-block-start: 0; }
+.best-list { display: grid; gap: 6px; }

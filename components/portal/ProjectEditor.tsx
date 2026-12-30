@@ -9,7 +9,7 @@ import { ProjectCard } from "./ProjectCard";
 import { useSignedIn } from "./SessionGate";
 import { UpdateForm } from "./UpdateForm";
 
-/** Adds updates to the citizen's own accepted projects. The name and goal stay as the boss approved them. */
+/** Adds updates to the citizen's own accepted projects. */
 export function ProjectEditor({ lang }: { lang: Locale }) {
   const { id } = useSignedIn();
   const saved = useProjects(id);

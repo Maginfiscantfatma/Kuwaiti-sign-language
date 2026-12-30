@@ -4,7 +4,7 @@ import { useSave } from "@/lib/api";
 import type { Locale } from "@/lib/i18n";
 import { getPortalText } from "@/lib/portalText";
 import { ButtonLink } from "../ButtonLink";
-import { Field } from "./Field";
+import { ProjectFields } from "./ProjectFields";
 import { SaveFailed } from "./SaveFailed";
 
 export function ProjectForm({ lang }: { lang: Locale }) {
@@ -27,12 +27,7 @@ export function ProjectForm({ lang }: { lang: Locale }) {
   return (
     <form className="tool form" onSubmit={submit} noValidate>
       <p className="muted">{t.note}</p>
-      <Field label={t.name}>
-        <input dir="auto" maxLength={80} value={name} onChange={(e) => setName(e.target.value)} />
-      </Field>
-      <Field label={t.goal} error={state === "error" ? t.needBoth : undefined}>
-        <textarea dir="auto" rows={4} maxLength={400} value={goal} onChange={(e) => setGoal(e.target.value)} />
-      </Field>
+      <ProjectFields name={name} goal={goal} onName={setName} onGoal={setGoal} error={state === "error" ? t.needBoth : undefined} lang={lang} />
       <button type="submit" className="btn btn-primary" disabled={busy}>{t.send}</button>
       <SaveFailed show={failed} lang={lang} />
       <p role="status" className="saved">{state === "sent" && t.sent}</p>

@@ -16,11 +16,11 @@ export default async function ProfilePage({ params }: Props) {
   const { lang } = await getPage(params);
   const person = await currentPerson();
   if (!person) redirect(`/${lang}`);
-  const { id, name, email, department, dob, phone } = person;
+  const { id, name, email, department, dob, phone, boss } = person;
   return (
     <div className="wrap page">
       <PageHeading title={getPortalText(lang).account.title} />
-      <ProfileView profile={{ id, name, email, department, dob, phone }} lang={lang} />
+      <ProfileView profile={{ id, name, email, department, dob, phone, boss }} lang={lang} />
     </div>
   );
 }

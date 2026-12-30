@@ -4,7 +4,7 @@ A virtual demo of a Civil Service Bureau reference for Deaf citizens, in Arabic 
 
 **No sign is ever made up.** The site shows a real Kuwaiti video when there is one. Otherwise a cartoon person signs it: letters as described by the owner (`data/kuwaitiSteps.ts`, drawn in `data/handShapes.ts`), times with the movements described there (`data/timeSigns.ts`), and every other word spelled letter by letter in Arabic. See `data/clips.ts` for how to add a video.
 
-People create an account with an email and password, then sign in. Use made-up details only. No other screen opens without signing in. Everyone sees only their own requests and projects. The projects manager sees them all and opens the review page. A department of “Citizen” means not appointed yet.
+People create an account with an email and password, then sign in. Use made-up details only. No other screen opens without signing in. Everyone sees only their own profile, requests, projects and test results, and can edit or withdraw what they sent. The manager sees everyone’s as a list, a table or a diagram, and accepts or rejects them with a message. Withdrawn requests stay saved; only deleting an account removes its requests. `lib/server/changes.ts` decides who may change what. A department of “Citizen” means not appointed yet.
 
 To choose the manager: sign up on the site, then in Supabase open Table Editor, `profiles`, and set `is_boss` to true on that row. The site itself cannot change it.
 

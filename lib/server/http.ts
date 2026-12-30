@@ -1,5 +1,6 @@
 import "server-only";
 import { cleanDetails, cleanEmail, cleanPassword, wrongDetails, type Details } from "@/lib/account";
+import { MAX_DETAILS } from "@/lib/review";
 import { ApiError } from "./errors";
 import { getPerson, type Person } from "./person";
 
@@ -36,6 +37,9 @@ export function textOf(value: unknown, max: number) {
   if (!text || text.length > max) throw new ApiError(400, "Text is missing or too long");
   return text;
 }
+
+/** The details of a request. They may be left empty. */
+export const detailTextOf = (value: unknown) => (typeof value === "string" && !value.trim() || value === undefined ? null : textOf(value, MAX_DETAILS));
 
 /** Name, department, date of birth and phone, checked again on the server. */
 export function detailsOf(body: Record<string, unknown>): Details {
