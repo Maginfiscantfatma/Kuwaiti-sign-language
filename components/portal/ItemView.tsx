@@ -31,7 +31,7 @@ export function ItemView({ agency, item, lang }: { agency: Agency; item: Item; l
   }
   if (!item.answer) return <RequestView agencyId={agency.id} itemId={item.id} label={label} lang={lang} />;
   return (
-    <AnswerView clipKey={`answer:${agency.id}:${item.id}`} label={label} heading={getPortalText(lang).answer.sample} lang={lang}>
+    <AnswerView clipKey={`answer:${agency.id}:${item.id}`} label={label} text={item.answer.ar} heading={getPortalText(lang).answer.sample} lang={lang}>
       <p className="answer-main">{item.answer[lang]}</p>
     </AnswerView>
   );

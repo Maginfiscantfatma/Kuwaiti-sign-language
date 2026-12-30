@@ -2,6 +2,7 @@ const MOUTHS = {
   smile: "M109 99Q120 107 131 99",
   happy: "M104 96Q120 114 136 96",
   sad: "M106 106Q120 92 134 106",
+  talk: "M111 98Q120 93 129 98Q120 113 111 98",
 };
 
 /** The person in every drawing: head and body only, with no arms and so no sign. */

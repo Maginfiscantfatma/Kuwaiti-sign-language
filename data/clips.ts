@@ -4,10 +4,11 @@
  * RULES
  * - Kuwaiti Sign Language always comes first: a video here, the written
  *   explanation in kuwaitiSteps.ts, or both together.
- * - When there is no Kuwaiti sign, Arabic Sign Language may stand in. The site
+ * - When nothing can be spelled either, Arabic Sign Language may stand in. The site
  *   labels it as Arabic, not Kuwaiti.
- * - Never draw, guess or generate a sign. Every entry needs a real source that
- *   allows its use.
+ * - Never guess a sign. Every entry needs a real source that allows its use.
+ *   The cartoon only makes the letters and times described in kuwaitiSteps.ts
+ *   (handShapes.ts, timeSigns.ts), and spells every other word.
  * - American Sign Language is never used.
  *
  * To add one: put the video or picture in `public/signs`, then add a line to

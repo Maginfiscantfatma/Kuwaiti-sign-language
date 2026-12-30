@@ -1,6 +1,8 @@
 "use client";
 import { useEffect, useRef } from "react";
+import { kuwaitiSteps } from "@/data/kuwaitiSteps";
 import { findLevel } from "@/data/levels";
+import { arabicFor } from "@/lib/arabicWords";
 import { num, type Locale } from "@/lib/i18n";
 import { getPortalText } from "@/lib/portalText";
 import type { TestRun } from "@/lib/results";
@@ -15,6 +17,12 @@ export function TestQuestion({ run, onPick, onNext, onStop, lang }: Props) {
   const total = run.questions.length;
   const terms = findLevel(run.level)?.terms ?? [];
   const word = (key: string) => terms.find((x) => x.key === key)?.label[lang] ?? "";
+  // The cartoon spells most words in Arabic, so show those words when the choice is written another way.
+  const spelled = (key: string) => {
+    if (kuwaitiSteps.has(key)) return undefined;
+    const arabic = arabicFor(key);
+    return arabic === word(key) ? undefined : arabic;
+  };
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => heading.current?.focus(), []);
 
@@ -29,7 +37,7 @@ export function TestQuestion({ run, onPick, onNext, onStop, lang }: Props) {
       </div>
       <h2 ref={heading} tabIndex={-1}>{t.ask}</h2>
       <div className="stage-and-list">
-        <SignStage clipKey={answer} label={t.ask} lang={lang} missingText={t.signFor(word(answer))} />
+        <SignStage clipKey={answer} label={t.ask} quiz lang={lang} />
         <div className="options">
           {options.map((key) => (
             <button
@@ -40,6 +48,7 @@ export function TestQuestion({ run, onPick, onNext, onStop, lang }: Props) {
               onClick={() => !picked && onPick(key)}
             >
               <span>{mark(key)}{word(key)}</span>
+              {spelled(key) && <bdi className="option-arabic" lang="ar">{spelled(key)}</bdi>}
             </button>
           ))}
         </div>

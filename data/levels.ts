@@ -3,13 +3,16 @@ import { num } from "@/lib/i18n";
 import { agencies } from "./agencies";
 
 /** What each level covers. There are words here only; the signs live in kuwaitiSteps.ts and clips.ts. */
-export type Term = { key: string; label: Localized };
+/** `spelled` is what the cartoon spells when it differs from the Arabic label. */
+export type Term = { key: string; label: Localized; spelled?: string };
 export type Level = { id: number; name: Localized; terms: Term[] };
 
 const LETTERS = "ا ب ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق ك ل م ن ه و ي".split(" ");
 
 const terms = (group: string, rows: [id: string, en: string, ar: string][]): Term[] =>
   rows.map(([id, en, ar]) => ({ key: `${group}:${id}`, label: { en, ar } }));
+
+const NUMBERS = "صفر واحد اثنان ثلاثة أربعة خمسة ستة سبعة ثمانية تسعة عشرة".split(" ");
 
 /** The times, which also have their own screen. */
 export const TIME_LEVEL = 7;
@@ -50,9 +53,10 @@ export const levels: Level[] = [
   {
     id: 2,
     name: { en: "Numbers", ar: "الأرقام" },
-    terms: Array.from({ length: 11 }, (_, n) => ({
+    terms: NUMBERS.map((spelled, n) => ({
       key: `number:${n}`,
       label: { en: num(n, "en"), ar: num(n, "ar") },
+      spelled,
     })),
   },
   {

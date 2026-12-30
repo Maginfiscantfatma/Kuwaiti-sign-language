@@ -2,7 +2,7 @@
 
 A virtual demo of a Civil Service Bureau reference for Deaf citizens, in Arabic and English. It is not an official government site. Built with Next.js.
 
-**No sign is ever made up.** The site shows a Kuwaiti sign first. When there is none, it shows an Arabic Sign Language one and labels it as Arabic. When there is none, the site says so. See `data/clips.ts` for how to add one.
+**No sign is ever made up.** The site shows a real Kuwaiti video when there is one. Otherwise a cartoon person signs it: letters as described by the owner (`data/kuwaitiSteps.ts`, drawn in `data/handShapes.ts`), times with the movements described there (`data/timeSigns.ts`), and every other word spelled letter by letter in Arabic. See `data/clips.ts` for how to add a video.
 
 People create an account with an email and password, then sign in. Use made-up details only. No other screen opens without signing in. Everyone sees only their own requests and projects. The projects manager sees them all and opens the review page. A department of “Citizen” means not appointed yet.
 

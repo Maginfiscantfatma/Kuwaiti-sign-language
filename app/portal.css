@@ -193,3 +193,37 @@ form.form { display: grid; gap: 18px; justify-items: start; }
   .now-bar .wrap { gap: 0 14px; }
   .now-source { font-size: 0.8125rem; }
 }
+
+/* Cartoon signer */
+.cartoon { display: block; width: 100%; height: auto; background: var(--tint); }
+.cartoon-hand path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.digit { stroke-width: 8.6; }
+.digit.thumb { stroke-width: 9.6; }
+.digit-outline, .digit-outline.thumb { stroke: #33201d; stroke-width: 13; }
+.digit-edge, .digit-edge.thumb { stroke: #33201d; stroke-width: 11.4; }
+.digit-crease, .digit-crease.thumb { stroke: #7a4a38; stroke-width: 10; }
+.digit-skin { stroke: var(--skin); }
+.digit-edge.near { stroke-width: 18; }
+.digit-skin.near { stroke-width: 14.6; }
+.cartoon-hand .palm { stroke-width: 13; }
+.cartoon-hand .palm-edge { fill: #33201d; stroke: #33201d; stroke-width: 17.4; }
+.cartoon-hand .palm-skin { fill: var(--skin); stroke: var(--skin); }
+.wrist-edge { stroke: #33201d; stroke-width: 20; }
+.wrist-skin { stroke: var(--skin); stroke-width: 15.6; }
+.cartoon-caption { display: grid; justify-items: center; padding: 10px 14px 0; }
+.cartoon-caption p { font-size: 1.9rem; font-weight: 700; line-height: 1.6; }
+.cartoon-caption .is-now { color: var(--red); }
+.cartoon-caption small { font-size: 0.95rem; color: var(--muted); }
+.cartoon-controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 12px 14px 0; }
+.cartoon-controls .btn { padding-inline: 14px; }
+.cartoon-controls [aria-pressed="true"] { border-color: var(--red); background: var(--tint); color: var(--red); }
+.option-arabic { display: block; color: var(--muted); }
+@media (prefers-reduced-motion: no-preference) {
+  .cartoon-arm path { transition: d var(--move) ease-in-out; }
+  .cartoon-arm, .cartoon-place { transition: transform var(--move) ease-in-out; }
+  .cartoon-beat-0 { animation: beat-a 0.45s ease-out; }
+  .cartoon-beat-1 { animation: beat-b 0.45s ease-out; }
+}
+.cartoon-arm.is-down { transform: translateY(120px); }
+@keyframes beat-a { 0%, 100% { transform: translateY(0); } 45% { transform: translateY(-5px); } }
+@keyframes beat-b { 0%, 100% { transform: translateY(0); } 45% { transform: translateY(-5px); } }

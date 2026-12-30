@@ -1,23 +1,28 @@
 import { findSignMedia } from "@/data/clips";
 import { kuwaitiSteps } from "@/data/kuwaitiSteps";
+import { arabicFor } from "@/lib/arabicWords";
 import type { Locale } from "@/lib/i18n";
 import { getPortalText } from "@/lib/portalText";
+import { cartoonFor } from "@/lib/spelling";
 import { SignMediaView } from "./SignMediaView";
 import { SignMissing } from "./SignMissing";
+import { SignSpelled } from "./SignSpelled";
 import { SignSteps } from "./SignSteps";
 
-type Props = { clipKey: string; label: string; lang: Locale; missingText?: string };
+/** `text` is the Arabic to spell when the key has no words of its own. A `quiz` hides the words. */
+type Props = { clipKey: string; label: string; text?: string; quiz?: boolean; lang: Locale };
 
-/** Kuwaiti sign first, as a video with its explanation, then Arabic. With none, it says so and never makes one up. */
-export function SignStage({ clipKey, label, lang, missingText }: Props) {
+/** A Kuwaiti video first, then the cartoon, then an Arabic sign. It never makes a sign up. */
+export function SignStage({ clipKey, label, text = arabicFor(clipKey), quiz, lang }: Props) {
   const media = findSignMedia(clipKey);
-  const t = getPortalText(lang).sign;
+  const video = media?.language === "kuwaiti" ? media : undefined;
   const steps = kuwaitiSteps.get(clipKey);
+  const cartoon = cartoonFor(clipKey, text);
   if (steps) {
-    // Kuwaiti words never sit under a stand-in from another sign language.
-    const video = media?.language === "kuwaiti" ? media : undefined;
-    return <SignSteps key={clipKey} steps={steps[lang]} video={video} label={label} hideWords={missingText !== undefined} lang={lang} />;
+    return <SignSteps key={clipKey} steps={steps[lang]} video={video} cartoon={cartoon} label={label} hideWords={quiz} lang={lang} />;
   }
+  if (cartoon && !video) return <SignSpelled key={`${clipKey} ${text}`} cartoon={cartoon} label={label} hideWords={quiz} lang={lang} />;
   if (media) return <SignMediaView key={media.src} {...media} label={label} lang={lang} />;
-  return <SignMissing title={missingText ?? t.missing}>{t.missingWhy}</SignMissing>;
+  const t = getPortalText(lang).sign;
+  return <SignMissing title={t.missing}>{t.missingWhy}</SignMissing>;
 }

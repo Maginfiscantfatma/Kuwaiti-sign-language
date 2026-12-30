@@ -33,6 +33,9 @@ export function Speller({ lang }: { lang: Locale }) {
         <p className="muted" role="status">{word.trim() ? t.noLetters : t.empty}</p>
       ) : (
         <>
+          <div className="speller-stage">
+            <SignReveal clipKey="word" label={word} text={word} lang={lang} />
+          </div>
           <h2>{t.result}</h2>
           <div className="terms" dir="rtl">
             {letters.map((letter, i) => (

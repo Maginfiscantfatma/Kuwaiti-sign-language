@@ -2,6 +2,7 @@
 import type { Tool } from "@/data/agencies";
 import { useSaved } from "@/lib/api";
 import { describeStaff, type StaffRecord, type StaffRow } from "@/lib/citizenRecord";
+import { arabicFor } from "@/lib/arabicWords";
 import { num, type Locale } from "@/lib/i18n";
 import { getPortalText } from "@/lib/portalText";
 import { AnswerView } from "./AnswerView";
@@ -32,14 +33,18 @@ export function StaffAnswer({ tool, label, lang }: { tool: Tool; label: string; 
   const citizen = useSignedIn();
   const saved = useSaved<StaffRow>("staff", citizen.id);
   return (
-    <AnswerView clipKey={`answer:staff-bureau:${tool}`} label={label} heading={getPortalText(lang).answer.sample} lang={lang}>
-      <Loaded from={saved} lang={lang}>
-        {(row) => {
-          const record = describeStaff(row);
-          if (tool === "profile") return <ProfileTable citizen={citizen} record={record} lang={lang} />;
-          return <p className="answer-main">{answerFor(tool, record, lang)}</p>;
-        }}
-      </Loaded>
-    </AnswerView>
+    <Loaded from={saved} lang={lang}>
+      {(row) => {
+        const record = describeStaff(row);
+        const inArabic = tool === "profile" ? arabicFor("item:staff-bureau:profile") : answerFor(tool, record, "ar");
+        return (
+          <AnswerView clipKey={`answer:staff-bureau:${tool}`} label={label} text={inArabic} heading={getPortalText(lang).answer.sample} lang={lang}>
+            {tool === "profile"
+              ? <ProfileTable citizen={citizen} record={record} lang={lang} />
+              : <p className="answer-main">{answerFor(tool, record, lang)}</p>}
+          </AnswerView>
+        );
+      }}
+    </Loaded>
   );
 }

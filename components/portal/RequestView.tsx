@@ -16,25 +16,24 @@ export function RequestView({ agencyId, itemId, label, lang }: { agencyId: strin
   const key = `${agencyId}:${itemId}`;
   const t = getPortalText(lang).request;
   return (
-    <AnswerView clipKey={`answer:${key}`} label={label} heading={t.status} lang={lang}>
-      <Loaded from={saved} lang={lang}>
-        {(requests) => {
-          const request = requests.find((r) => r.key === key);
-          return (
-            <>
-              <p className="answer-main" role="status">{t.states[request?.status ?? "none"]}</p>
-              {request && <BossMessage status={request.status} message={request.message} lang={lang} />}
-              {request && <p className="muted">{t.reference}: <bdi>{referenceOf(request)}</bdi></p>}
-              {(!request || request.status === "rejected") && (
-                <button type="button" className="btn btn-primary" disabled={busy} onClick={() => save("POST", "requests", { key })}>
-                  {request ? t.sendAgain : t.send}
-                </button>
-              )}
-              <SaveFailed show={failed} lang={lang} />
-            </>
-          );
-        }}
-      </Loaded>
-    </AnswerView>
+    <Loaded from={saved} lang={lang}>
+      {(requests) => {
+        const request = requests.find((r) => r.key === key);
+        const state = request?.status ?? "none";
+        return (
+          <AnswerView clipKey={`answer:${key}`} label={label} text={getPortalText("ar").request.states[state]} heading={t.status} lang={lang}>
+            <p className="answer-main" role="status">{t.states[state]}</p>
+            {request && <BossMessage status={request.status} message={request.message} lang={lang} />}
+            {request && <p className="muted">{t.reference}: <bdi>{referenceOf(request)}</bdi></p>}
+            {(!request || request.status === "rejected") && (
+              <button type="button" className="btn btn-primary" disabled={busy} onClick={() => save("POST", "requests", { key })}>
+                {request ? t.sendAgain : t.send}
+              </button>
+            )}
+            <SaveFailed show={failed} lang={lang} />
+          </AnswerView>
+        );
+      }}
+    </Loaded>
   );
 }
