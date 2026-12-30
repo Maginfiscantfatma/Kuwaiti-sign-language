@@ -18,7 +18,7 @@ const toRequest = (r: Row): SentRequest => ({
 
 /** GET: your own requests. With ?view=review, the boss gets everything still waiting. */
 export const GET = (request: Request) =>
-  reply(request, async (person) => {
+  reply(async (person) => {
     const query = db().from("requests").select("*");
     if (new URL(request.url).searchParams.get("view") === "review") {
       onlyBoss(person);
@@ -29,7 +29,7 @@ export const GET = (request: Request) =>
 
 /** POST { key: "health:r1" }: sends a request, unless the same one is still waiting. */
 export const POST = (request: Request) =>
-  reply(request, async ({ id }) => {
+  reply(async ({ id }) => {
     const [agencyId, itemId] = textOf((await bodyOf(request)).key, 80).split(":");
     const agency = findAgency(agencyId);
     const item = agency && findItem(agency, itemId);

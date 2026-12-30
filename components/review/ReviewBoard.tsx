@@ -22,8 +22,8 @@ export function ReviewBoard({ lang }: { lang: Locale }) {
   const t = text.review;
   const requests = useWaitingRequests(bossId);
   const projects = useProjects(bossId);
-  const saveRequest = useSave(bossId, "requests");
-  const saveProject = useSave(bossId, "projects");
+  const saveRequest = useSave("requests");
+  const saveProject = useSave("projects");
   const busy = saveRequest.busy || saveProject.busy;
   const [news, setNews] = useState("");
   const newsRef = useRef<HTMLParagraphElement>(null);

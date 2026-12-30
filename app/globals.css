@@ -199,7 +199,7 @@ progress::-moz-progress-bar { background: var(--green); }
 }
 @media (max-width: 760px) {
   .site-header-row { flex-wrap: wrap; padding-block-start: 10px; }
-  .nav { order: 3; width: 100%; justify-content: space-between; }
+  .nav { order: 3; flex-wrap: wrap; width: 100%; justify-content: space-between; }
   .nav a { flex: 1 1 auto; padding-inline: 6px; }
   .hero-row, .lesson, .parts { grid-template-columns: minmax(0, 1fr); }
   .hero-stage { max-width: 300px; }

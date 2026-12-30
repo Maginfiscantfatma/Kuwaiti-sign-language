@@ -1,4 +1,4 @@
-import { levels } from "@/data/levels";
+import { levelNumber, levels } from "@/data/levels";
 import { num, type Locale } from "@/lib/i18n";
 import { percent } from "@/lib/percent";
 import { getPortalText } from "@/lib/portalText";
@@ -20,13 +20,13 @@ export function ProgressChart({ attempts, lang }: { attempts: Attempt[]; lang: L
             const text = best === null ? test.fresh : percent(best, lang);
             return (
               <li key={id} tabIndex={0}>
-                <span className="chart-label">{num(id, lang)}. {name[lang]}</span>
+                <span className="chart-label">{num(levelNumber(id), lang)}. {name[lang]}</span>
                 <span className="chart-plot">
                   <span className="chart-bar" style={{ width: `${(best ?? 0) * 0.86}%` }} />
                   <span className={best === null ? "chart-value muted" : "chart-value"}>{text}</span>
                 </span>
                 <span className="chart-tip" role="tooltip">
-                  {l.level(num(id, lang))}: {text}. {t.passLine(percent(PASS, lang))}
+                  {l.level(num(levelNumber(id), lang))}: {text}. {t.passLine(percent(PASS, lang))}
                 </span>
               </li>
             );

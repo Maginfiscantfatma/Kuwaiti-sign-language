@@ -3,7 +3,7 @@ import { ApiError, bodyOf, idOf, reply, textOf } from "@/lib/server/http";
 
 /** POST { note }: only the person who sent an accepted project adds updates to it. */
 export const POST = (request: Request, { params }: { params: Promise<{ id: string }> }) =>
-  reply(request, async (person) => {
+  reply(async (person) => {
     const id = idOf((await params).id);
     const note = textOf((await bodyOf(request)).note, 400);
     const mine = { id, submitted_by: person.id, status: "accepted" };

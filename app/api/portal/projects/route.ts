@@ -17,8 +17,8 @@ const toProject = (p: Row): Project => ({
 });
 
 /** GET: the boss gets every project, everyone else gets their own. */
-export const GET = (request: Request) =>
-  reply(request, async ({ id, boss }) => {
+export const GET = () =>
+  reply(async ({ id, boss }) => {
     const query = db().from("projects").select("id, name, goal, submitted_by, status, message, project_updates (id, note)");
     const allowed = boss ? query : query.eq("submitted_by", id);
     return rows<Row[]>(await allowed.order("created_at", { ascending: false })).map(toProject);
@@ -26,7 +26,7 @@ export const GET = (request: Request) =>
 
 /** POST { name, goal }: sends a project for review. */
 export const POST = (request: Request) =>
-  reply(request, async ({ id }) => {
+  reply(async ({ id }) => {
     const body = await bodyOf(request);
     const project = { name: textOf(body.name, 80), goal: textOf(body.goal, 400), submitted_by: id };
     return rows(await db().from("projects").insert(project).select("id").single());

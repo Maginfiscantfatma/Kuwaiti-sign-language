@@ -6,12 +6,10 @@ import { getPortalText } from "@/lib/portalText";
 import { ButtonLink } from "../ButtonLink";
 import { Field } from "./Field";
 import { SaveFailed } from "./SaveFailed";
-import { useSignedIn } from "./SessionGate";
 
 export function ProjectForm({ lang }: { lang: Locale }) {
   const t = getPortalText(lang).projects;
-  const { id } = useSignedIn();
-  const { save, busy, failed } = useSave(id, "projects");
+  const { save, busy, failed } = useSave("projects");
   const [name, setName] = useState("");
   const [goal, setGoal] = useState("");
   const [state, setState] = useState<"edit" | "error" | "sent">("edit");

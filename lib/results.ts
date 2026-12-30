@@ -1,8 +1,7 @@
 "use client";
-import { americanSigns } from "@/data/americanSigns";
 import { findSignMedia } from "@/data/clips";
 import { kuwaitiSteps } from "@/data/kuwaitiSteps";
-import { findLevel, levels, type Term } from "@/data/levels";
+import { findLevel, levelBefore, levels, type Term } from "@/data/levels";
 import { useSaved } from "./api";
 import { createStore, isRecord } from "./browserStore";
 import { shuffle } from "./quiz";
@@ -11,7 +10,7 @@ export const PASS = 60;
 const MAX_QUESTIONS = 10;
 const OPTIONS = 4;
 
-const hasSign = (key: string) => kuwaitiSteps.has(key) || americanSigns.has(key) || findSignMedia(key) !== undefined;
+const hasSign = (key: string) => kuwaitiSteps.has(key) || findSignMedia(key) !== undefined;
 
 export type Attempt = { level: number; score: number; at: number };
 
@@ -22,8 +21,10 @@ export const bestScore = (attempts: Attempt[], level: number) =>
   attempts.filter((a) => a.level === level).reduce<number | null>((best, a) => Math.max(best ?? 0, a.score), null);
 
 /** A level's test opens once the level before it is passed. */
-export const isUnlocked = (attempts: Attempt[], level: number) =>
-  level === 1 || (bestScore(attempts, level - 1) ?? -1) >= PASS;
+export function isUnlocked(attempts: Attempt[], level: number) {
+  const before = levelBefore(level);
+  return !before || (bestScore(attempts, before.id) ?? -1) >= PASS;
+}
 
 /** The test in progress. Kept outside the screen so changing language keeps your place. */
 export type TestRun = {

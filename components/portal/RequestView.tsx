@@ -12,7 +12,7 @@ import { useSignedIn } from "./SessionGate";
 export function RequestView({ agencyId, itemId, label, lang }: { agencyId: string; itemId: string; label: string; lang: Locale }) {
   const { id } = useSignedIn();
   const saved = useMyRequests(id);
-  const { save, busy, failed } = useSave(id, "requests");
+  const { save, busy, failed } = useSave("requests");
   const key = `${agencyId}:${itemId}`;
   const t = getPortalText(lang).request;
   return (

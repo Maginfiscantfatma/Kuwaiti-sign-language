@@ -3,24 +3,40 @@ import { useState } from "react";
 import useSWR, { mutate } from "swr";
 
 /** Calls our own server, which talks to the database. */
-async function call<T>(path: string, citizenId: string, method = "GET", body?: object): Promise<T> {
+async function call<T>(path: string, method = "GET", body?: object): Promise<T> {
   const response = await fetch(`/api/portal/${path}`, {
     method,
-    headers: { "x-virtual-number": citizenId, ...(body && { "Content-Type": "application/json" }) },
+    headers: body && { "Content-Type": "application/json" },
     body: body && JSON.stringify(body),
   });
   if (!response.ok) throw new Error(`${response.status}`);
   return response.json();
 }
 
+/** Account changes. Gives back the reply's status, or 0 when nothing answered. */
+export const sendAccount = (method: "POST" | "PATCH" | "DELETE", path: string, body?: object) =>
+  fetch(`/api/account${path}`, {
+    method,
+    headers: body && { "Content-Type": "application/json" },
+    body: body && JSON.stringify(body),
+  }).then(
+    (response) => response.status,
+    () => 0,
+  );
+
+/** Opens a screen with a full page load, so nothing of the last person stays in memory. */
+export const startFresh = (path: string) => {
+  window.location.assign(path);
+};
+
 /** Loads saved data and keeps it fresh when the person comes back to the page. */
 export const useSaved = <T,>(path: string, citizenId: string) =>
-  useSWR<T>([path, citizenId], ([p, id]: [string, string]) => call<T>(p, id));
+  useSWR<T>([path, citizenId], ([p]: [string, string]) => call<T>(p));
 
 export type Saved<T> = { data?: T; error?: unknown; mutate: () => unknown };
 
 /** Sends a change, then reloads every list that starts with `reload`. */
-export function useSave(citizenId: string, reload: string) {
+export function useSave(reload: string) {
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
 
@@ -28,7 +44,7 @@ export function useSave(citizenId: string, reload: string) {
   const save = async (method: "POST" | "PATCH", path: string, body: object) => {
     setBusy(true);
     setFailed(false);
-    const saved = await call(path, citizenId, method, body).then(
+    const saved = await call(path, method, body).then(
       () => true,
       () => false,
     );

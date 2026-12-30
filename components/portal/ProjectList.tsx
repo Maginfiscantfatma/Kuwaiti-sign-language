@@ -1,6 +1,5 @@
 "use client";
 import type { Locale } from "@/lib/i18n";
-import { isManager } from "@/lib/people";
 import { getPortalText } from "@/lib/portalText";
 import { useProjects, type ProjectStatus } from "@/lib/projects";
 import { Loaded } from "./Loaded";
@@ -24,7 +23,7 @@ export function ProjectList({ statuses, lang }: { statuses: ProjectStatus[]; lan
                 {group.length === 0 && <p className="muted">{t.none}</p>}
                 <ul className="project-list">
                   {group.map((p) => (
-                    <li key={p.id}><ProjectCard project={p} showSubmitter={isManager(citizen)} lang={lang} /></li>
+                    <li key={p.id}><ProjectCard project={p} showSubmitter={citizen.boss} lang={lang} /></li>
                   ))}
                 </ul>
               </section>

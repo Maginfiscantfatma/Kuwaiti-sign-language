@@ -3,7 +3,7 @@ import { ApiError, bodyOf, decisionOf, idOf, onlyBoss, reply } from "@/lib/serve
 
 /** PATCH { status, message }: the boss decides a waiting project, or marks an accepted one as done. */
 export const PATCH = (request: Request, { params }: { params: Promise<{ id: string }> }) =>
-  reply(request, async (person) => {
+  reply(async (person) => {
     onlyBoss(person);
     const id = idOf((await params).id);
     const body = await bodyOf(request);

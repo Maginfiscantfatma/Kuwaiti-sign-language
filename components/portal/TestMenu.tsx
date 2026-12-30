@@ -1,4 +1,4 @@
-import { levels } from "@/data/levels";
+import { levelNumber, levels } from "@/data/levels";
 import { num, type Locale } from "@/lib/i18n";
 import { percent } from "@/lib/percent";
 import { getPortalText } from "@/lib/portalText";
@@ -15,13 +15,14 @@ export function TestMenu({ attempts, onStart, lang }: { attempts: Attempt[]; onS
         {levels.map(({ id, name }) => {
           const open = isUnlocked(attempts, id);
           const best = bestScore(attempts, id);
+          const place = levelNumber(id);
           return (
             <button key={id} type="button" className="level" disabled={!open} onClick={() => onStart(id)}>
-              <span className="level-number" aria-hidden="true">{open ? num(id, lang) : <Icon name="lock" />}</span>
-              <span>{l.level(num(id, lang))}</span>
+              <span className="level-number" aria-hidden="true">{open ? num(place, lang) : <Icon name="lock" />}</span>
+              <span>{l.level(num(place, lang))}</span>
               <strong>{name[lang]}</strong>
               <span className="level-note">
-                {!open ? test.locked(num(id - 1, lang)) : best === null ? test.fresh : test.best(percent(best, lang))}
+                {!open ? test.locked(num(place - 1, lang)) : best === null ? test.fresh : test.best(percent(best, lang))}
               </span>
             </button>
           );

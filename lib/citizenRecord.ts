@@ -1,4 +1,5 @@
 import { findAgency } from "@/data/agencies";
+import { CITIZEN, type Details } from "./account";
 import type { Localized } from "./i18n";
 
 /** Made-up staff details. The database keeps code names, and the words for them are here. */
@@ -17,6 +18,7 @@ export type StaffRow = {
 };
 
 const SERVICE_YEARS = 30;
+const FIRST_JOB_AGE = 21;
 const JOBS: Record<string, Localized> = {
   "data-entry": { en: "Data entry clerk", ar: "مدخل بيانات" },
   archive: { en: "Archive clerk", ar: "موظف أرشيف" },
@@ -24,7 +26,6 @@ const JOBS: Record<string, Localized> = {
   accountant: { en: "Accountant", ar: "محاسب" },
   "lab-technician": { en: "Lab technician", ar: "فني مختبر" },
 };
-const WORKPLACES = ["education", "health", "commerce", "environment"];
 const COURSES: Record<string, Localized> = {
   "computer-basics": { en: "Computer basics", ar: "أساسيات الحاسوب" },
   "customer-service": { en: "Customer service", ar: "خدمة المراجعين" },
@@ -36,19 +37,22 @@ const thisYear = () => new Date().getFullYear();
 const pick = <T,>(list: T[], n: number) => list[n % list.length];
 const words = (list: Record<string, Localized>, code: string): Localized => list[code] ?? { en: code, ar: code };
 
-/** Invents details for a new virtual number. Numbers ending in 0 are still waiting for a job. */
-export function inventStaff(id: string): StaffRow {
-  const n = Number(id);
-  const mix = (n * 37 + 11) % 997;
-  const hired = n % 10 !== 0;
-  const startYear = 1999 + (mix % 25);
+/**
+ * Invents staff details for a virtual number. The workplace is the person's own
+ * department, and a citizen who is not employed yet has no job.
+ */
+export function inventStaff({ id, department, dob, phone }: { id: string } & Details): StaffRow {
+  const mix = (Number(id) * 37 + 11) % 997;
+  const hired = department !== CITIZEN;
+  // Nobody starts work before they are old enough.
+  const startYear = Math.min(thisYear(), Math.max(1999 + (mix % 25), Number(dob.slice(0, 4)) + FIRST_JOB_AGE));
   return {
     virtual_number: id,
     job: hired ? pick(Object.keys(JOBS), mix) : null,
-    workplace: hired ? pick(WORKPLACES, mix) : null,
+    workplace: hired ? department : null,
     salary: hired ? 800 + (mix % 13) * 50 : null,
     start_year: hired ? startYear : null,
-    phone: `000-0${id}`,
+    phone,
     area: (mix % 9) + 1,
     sick_leave: hired ? mix % 8 : 0,
     annual_leave: hired ? 12 + (mix % 19) : 0,

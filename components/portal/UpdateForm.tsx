@@ -5,12 +5,10 @@ import type { Locale } from "@/lib/i18n";
 import { getPortalText } from "@/lib/portalText";
 import { Field } from "./Field";
 import { SaveFailed } from "./SaveFailed";
-import { useSignedIn } from "./SessionGate";
 
 export function UpdateForm({ projectId, lang }: { projectId: number; lang: Locale }) {
   const t = getPortalText(lang).projects;
-  const { id } = useSignedIn();
-  const { save, busy, failed } = useSave(id, "projects");
+  const { save, busy, failed } = useSave("projects");
   const [note, setNote] = useState("");
   const [state, setState] = useState<"edit" | "error" | "saved">("edit");
 

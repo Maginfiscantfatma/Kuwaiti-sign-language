@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { levels } from "@/data/levels";
+import { levelNumber, levels } from "@/data/levels";
 import { num, type Locale } from "@/lib/i18n";
 import { getPortalText } from "@/lib/portalText";
 import { ButtonLink } from "../ButtonLink";
@@ -18,8 +18,8 @@ export function LevelBrowser({ lang }: { lang: Locale }) {
       <div className="level-grid">
         {levels.map(({ id, name }) => (
           <button key={id} type="button" className="level" aria-pressed={id === level.id} onClick={() => setLevelId(id)}>
-            <span className="level-number" aria-hidden="true">{num(id, lang)}</span>
-            <span>{t.level(num(id, lang))}</span>
+            <span className="level-number" aria-hidden="true">{num(levelNumber(id), lang)}</span>
+            <span>{t.level(num(levelNumber(id), lang))}</span>
             <strong>{name[lang]}</strong>
           </button>
         ))}

@@ -2,9 +2,11 @@
 
 A virtual demo of a Civil Service Bureau reference for Deaf citizens, in Arabic and English. It is not an official government site. Built with Next.js.
 
-**No sign is ever made up.** The site shows a Kuwaiti sign first. When there is none, it shows an Arabic Sign Language one and labels it as Arabic. For the trial only, an American Sign Language one comes last, with its own label. When there is none, the site says so. See `data/clips.ts` for how to add one.
+**No sign is ever made up.** The site shows a Kuwaiti sign first. When there is none, it shows an Arabic Sign Language one and labels it as Arabic. When there is none, the site says so. See `data/clips.ts` for how to add one.
 
-Sign in with any invented name and any 3 digits. Numbers 900 to 999 belong to the manager, who opens the review page to accept or reject requests and projects. Everyone else sees only their own. Numbers ending in 0 are not appointed yet.
+People create an account with an email and password, then sign in. Use made-up details only. No other screen opens without signing in. Everyone sees only their own requests and projects. The projects manager sees them all and opens the review page. A department of “Citizen” means not appointed yet.
+
+To choose the manager: sign up on the site, then in Supabase open Table Editor, `profiles`, and set `is_boss` to true on that row. The site itself cannot change it.
 
 ## Run it
 
@@ -17,7 +19,7 @@ npm install
 npm run dev
 ```
 
-**Do not put this online yet.** Sign in is only a demo, so anyone can claim any number, including the manager’s. `whoIs` in `lib/server/http.ts` is the one place to change when real sign in is ready.
+**Before putting this online:** a 3-digit password is easy to guess, emails are not checked and there is no “forgot password” yet. In Supabase, turn off public sign ups, because accounts are made by the site’s server.
 
 Open http://localhost:3000.
 
@@ -33,9 +35,11 @@ Open http://localhost:3000.
 - `app/[lang]/samples`, `learn`, `dictionary`, `quiz` – the older practice screens. Nothing links to them, because their signs are made up.
 - `data/signs.ts` – topics and signs. Each sign is a hand shape, a place and a movement; the drawing and the instructions both come from these.
 - `lib/i18n.ts` – all interface text in both languages.
+- `app/api/account` – sign up, sign in, log out, profile changes and deleting an account.
+- `lib/server/person.ts` – works out who is signed in. Every saved-data route uses it.
+- `components/account` – the sign in, sign up and profile pieces.
 - `app/api/portal` – saves and loads requests, projects, test results and staff details in Supabase. Only the server talks to the database.
 - `lib/api.ts` – how the screens call those routes.
-- `app/api/asl` – American signs for the trial, from [Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:ASL_numbers). `data/americanSigns.ts` lists them. Use `/api/asl?key=number:5` for one sign.
 - `app/api/kuwait-now` – the time and weather in Kuwait City, from [Open-Meteo](https://open-meteo.com/) (free for non-commercial use, CC BY 4.0).
-- `proxy.ts` – sends visitors to their language.
+- `proxy.ts` – sends visitors to their language, and to the sign in screen when they are not signed in.
 - `Claude.md` – project rules.

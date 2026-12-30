@@ -1,19 +1,11 @@
-import { LoginForm } from "@/components/portal/LoginForm";
+import { redirect } from "next/navigation";
+import { AuthScreen } from "@/components/account/AuthScreen";
+import { SignInForm } from "@/components/account/SignInForm";
 import { getPage } from "@/lib/page";
-import { getPortalText } from "@/lib/portalText";
+import { currentPerson } from "@/lib/server/person";
 
-export default async function LoginPage({ params }: PageProps<"/[lang]">) {
+export default async function SignInPage({ params }: PageProps<"/[lang]">) {
   const { lang } = await getPage(params);
-  const t = getPortalText(lang).login;
-  return (
-    <section className="hero login">
-      <div className="wrap hero-row">
-        <div className="hero-text">
-          <h1>{t.title}</h1>
-          <p>{t.intro}</p>
-        </div>
-        <LoginForm lang={lang} />
-      </div>
-    </section>
-  );
+  if (await currentPerson()) redirect(`/${lang}/agencies`);
+  return <AuthScreen lang={lang}><SignInForm lang={lang} /></AuthScreen>;
 }

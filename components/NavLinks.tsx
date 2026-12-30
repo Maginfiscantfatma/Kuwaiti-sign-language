@@ -2,9 +2,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { getMessages, type Locale } from "@/lib/i18n";
-import { isManager } from "@/lib/people";
 import { getPortalText } from "@/lib/portalText";
-import { useCitizen } from "@/lib/session";
+import { useCitizen } from "./portal/SessionGate";
 
 /** Shown after signing in. */
 export function NavLinks({ lang }: { lang: Locale }) {
@@ -21,7 +20,8 @@ export function NavLinks({ lang }: { lang: Locale }) {
   const links = [
     { href: agencies, label: t.agencies, current: pathname.startsWith(agencies) && !inReference && !inReview },
     { href: reference, label: t.reference, current: inReference },
-    ...(isManager(citizen) ? [{ href: review, label: t.review, current: inReview }] : []),
+    ...(citizen.boss ? [{ href: review, label: t.review, current: inReview }] : []),
+    { href: `/${lang}/profile`, label: t.profile, current: pathname === `/${lang}/profile` },
   ];
   return (
     <nav className="nav" aria-label={getMessages(lang).mainNav}>

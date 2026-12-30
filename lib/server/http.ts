@@ -1,40 +1,28 @@
 import "server-only";
-import { isManager } from "@/lib/people";
+import { cleanDetails, cleanEmail, cleanPassword, wrongDetails, type Details } from "@/lib/account";
+import { ApiError } from "./errors";
+import { getPerson, type Person } from "./person";
 
-export class ApiError extends Error {
-  constructor(
-    readonly status: number,
-    message: string,
-  ) {
-    super(message);
-  }
-}
+export { ApiError };
 
-export type Person = { id: string; boss: boolean };
-
-/**
- * Who is asking.
- *
- * DEMO ONLY: this trusts the virtual number the browser sends, so anyone can
- * claim any number. When real sign in is built, change this one function to
- * read the verified user. Every rule below it already depends on the answer.
- */
-function whoIs(request: Request): Person {
-  const id = request.headers.get("x-virtual-number") ?? "";
-  if (!/^\d{3}$/.test(id)) throw new ApiError(401, "Sign in first");
-  return { id, boss: isManager({ id }) };
-}
-
-/** Runs a route for the signed-in person and turns problems into clear replies. */
-export async function reply(request: Request, work: (person: Person) => Promise<unknown>) {
+/** Runs a route for anyone, and turns problems into clear replies. */
+export async function replyToAnyone(work: () => Promise<unknown>) {
   try {
-    return Response.json(await work(whoIs(request)), { headers: { "Cache-Control": "no-store" } });
+    return Response.json(await work(), { headers: { "Cache-Control": "no-store" } });
   } catch (error) {
     if (error instanceof ApiError) return Response.json({ error: error.message }, { status: error.status });
     console.error("Database request failed:", error instanceof Error ? error.message : error);
     return Response.json({ error: "The database did not answer" }, { status: 502 });
   }
 }
+
+/** Runs a route for the signed-in person only. */
+export const reply = (work: (person: Person) => Promise<unknown>) =>
+  replyToAnyone(async () => {
+    const person = await getPerson();
+    if (!person) throw new ApiError(401, "Sign in first");
+    return work(person);
+  });
 
 export async function bodyOf(request: Request): Promise<Record<string, unknown>> {
   const body: unknown = await request.json().catch(() => null);
@@ -48,6 +36,19 @@ export function textOf(value: unknown, max: number) {
   if (!text || text.length > max) throw new ApiError(400, "Text is missing or too long");
   return text;
 }
+
+/** Name, department, date of birth and phone, checked again on the server. */
+export function detailsOf(body: Record<string, unknown>): Details {
+  const read = (key: keyof Details) => (typeof body[key] === "string" ? body[key] : "");
+  const details = cleanDetails({ name: read("name"), department: read("department"), dob: read("dob"), phone: read("phone") });
+  const wrong = wrongDetails(details);
+  if (wrong.length) throw new ApiError(400, `Check: ${wrong.join(", ")}`);
+  return details;
+}
+
+/** An email and password as typed, tidied. Empty when missing. */
+export const emailOf = (value: unknown) => (typeof value === "string" ? cleanEmail(value) : "");
+export const passwordOf = (value: unknown) => (typeof value === "string" ? cleanPassword(value) : "");
 
 export function idOf(value: string) {
   const id = Number(value);

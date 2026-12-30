@@ -10,14 +10,14 @@ const isWhole = (v: unknown, min: number, max: number): v is number =>
   typeof v === "number" && Number.isInteger(v) && v >= min && v <= max;
 
 /** GET: your own test results, oldest first. */
-export const GET = (request: Request) =>
-  reply(request, async ({ id }) =>
+export const GET = () =>
+  reply(async ({ id }) =>
     rows<Row[]>(await db().from("test_results").select(COLUMNS).eq("virtual_number", id).order("taken_at")).map(toAttempt),
   );
 
 /** POST { level, score }: saves a finished test. */
 export const POST = (request: Request) =>
-  reply(request, async ({ id }) => {
+  reply(async ({ id }) => {
     const { level, score } = await bodyOf(request);
     if (!isWhole(level, 1, levels.length) || !isWhole(score, 0, 100)) throw new ApiError(400, "Bad result");
     const result = { virtual_number: id, level, score };

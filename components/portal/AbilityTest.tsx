@@ -13,7 +13,7 @@ import { TestQuestion } from "./TestQuestion";
 export function AbilityTest({ lang }: { lang: Locale }) {
   const { id } = useSignedIn();
   const saved = useAttempts(id);
-  const { save, busy, failed } = useSave(id, "results");
+  const { save, busy, failed } = useSave("results");
   const run = useTestRun();
   const [showResult, setShowResult] = useState(false);
   const start = (level: number) => {

@@ -11,14 +11,41 @@ const LETTERS = "ا ب ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق 
 const terms = (group: string, rows: [id: string, en: string, ar: string][]): Term[] =>
   rows.map(([id, en, ar]) => ({ key: `${group}:${id}`, label: { en, ar } }));
 
-/** The level that the times screen also shows. */
+/** The times, which also have their own screen. */
 export const TIME_LEVEL = 7;
 
+/**
+ * In the order people take them. An id is saved with every result, so never
+ * change or reuse one. The number on screen is the place in this list.
+ */
 export const levels: Level[] = [
   {
     id: 1,
     name: { en: "Alphabet", ar: "الأحرف الأبجدية" },
     terms: LETTERS.map((letter) => ({ key: `letter:${letter}`, label: { en: letter, ar: letter } })),
+  },
+  {
+    id: TIME_LEVEL,
+    name: { en: "Times", ar: "الأوقات" },
+    terms: terms("time", [
+      ["time", "Time", "وقت"],
+      ["late", "Late", "متأخر"],
+      ["early", "Early", "مبكر"],
+      ["clock-hands", "Clock hands", "عقارب الساعة"],
+      ["seconds", "Seconds", "الثواني"],
+      ["minutes", "Minutes", "الدقائق"],
+      ["hour-1", "One hour", "ساعة"],
+      ["hour-2", "Two hours", "ساعتين"],
+      ["hour-3", "Three hours", "ثلاث ساعات"],
+      ["hour-4", "Four hours", "أربع ساعات"],
+      ["hour-5", "Five hours", "خمس ساعات"],
+      ["hour-6", "Six hours", "ست ساعات"],
+      ["dawn", "Dawn", "الفجر"],
+      ["sunrise", "Sunrise", "الشروق"],
+      ["morning", "Morning", "الصباح"],
+      ["noon", "Noon", "الظهر"],
+      ["afternoon", "Afternoon", "العصر"],
+    ]),
   },
   {
     id: 2,
@@ -74,30 +101,11 @@ export const levels: Level[] = [
       ["understand", "I did not understand", "لم أفهم"],
     ]),
   },
-  {
-    id: TIME_LEVEL,
-    name: { en: "Times", ar: "الأوقات" },
-    terms: terms("time", [
-      ["time", "Time", "وقت"],
-      ["late", "Late", "متأخر"],
-      ["early", "Early", "مبكر"],
-      ["clock-hands", "Clock hands", "عقارب الساعة"],
-      ["seconds", "Seconds", "الثواني"],
-      ["minutes", "Minutes", "الدقائق"],
-      ["hour-1", "One hour", "ساعة"],
-      ["hour-2", "Two hours", "ساعتين"],
-      ["hour-3", "Three hours", "ثلاث ساعات"],
-      ["hour-4", "Four hours", "أربع ساعات"],
-      ["hour-5", "Five hours", "خمس ساعات"],
-      ["hour-6", "Six hours", "ست ساعات"],
-      ["dawn", "Dawn", "الفجر"],
-      ["sunrise", "Sunrise", "الشروق"],
-      ["morning", "Morning", "الصباح"],
-      ["noon", "Noon", "الظهر"],
-      ["afternoon", "Afternoon", "العصر"],
-      ["evening", "Evening", "المساء"],
-    ]),
-  },
 ];
 
 export const findLevel = (id: number) => levels.find((l) => l.id === id);
+
+/** The number people see: 1 for the first level. */
+export const levelNumber = (id: number) => levels.findIndex((l) => l.id === id) + 1;
+export const levelBefore = (id: number): Level | undefined => levels[levelNumber(id) - 2];
+export const levelAfter = (id: number): Level | undefined => levels[levelNumber(id)];

@@ -2,18 +2,18 @@
  * Sign recordings and pictures.
  *
  * RULES
- * - Kuwaiti Sign Language always comes first: a recording here, or the written
- *   explanation in kuwaitiSteps.ts.
+ * - Kuwaiti Sign Language always comes first: a video here, the written
+ *   explanation in kuwaitiSteps.ts, or both together.
  * - When there is no Kuwaiti sign, Arabic Sign Language may stand in. The site
  *   labels it as Arabic, not Kuwaiti.
  * - Never draw, guess or generate a sign. Every entry needs a real source that
  *   allows its use.
- * - American Sign Language is the last choice, for the trial only. Those signs
- *   are in americanSigns.ts and arrive through /api/asl.
+ * - American Sign Language is never used.
  *
  * To add one: put the video or picture in `public/signs`, then add a line to
  * the right list, such as
- *   "letter:ب": { src: "/signs/letter-ba.jpg", credit: "Dataset name, CC BY 4.0" },
+ *   "letter:ب": { src: "/signs/letter-ba.mp4", credit: "Recorded by …, with permission" },
+ * A Kuwaiti video shows above the written explanation in kuwaitiSteps.ts.
  *
  * Keys:
  *   agency:<agency id>            the agency's name

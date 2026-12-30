@@ -1,6 +1,6 @@
 import "server-only";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
-import { ApiError } from "./http";
+import { ApiError } from "./errors";
 
 let client: SupabaseClient | undefined;
 
