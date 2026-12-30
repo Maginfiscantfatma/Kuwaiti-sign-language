@@ -1,5 +1,11 @@
 /* Screens of the reference: sign in, agencies, answers and tools. */
 .site-header-end { display: flex; gap: 8px; margin-inline-start: auto; }
+.user-name { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-block: 12px 0; color: #7a5a12; overflow-wrap: anywhere; }
+.user-name > * { min-width: 0; }
+.user-name strong { font-family: var(--font-heading), sans-serif; font-size: 1.15rem; font-weight: 700; }
+.user-role { padding: 2px 14px; border: 1px solid #e3cf9b; border-radius: 16px; background: #fbf5e4; font-size: 0.95rem; font-weight: 600; }
+.user-name + .site-header-row { min-height: 56px; padding-block-start: 4px; }
+@media (max-width: 960px) { .user-name + .site-header-row { padding-block-start: 10px; } }
 .sign-out { min-height: 44px; padding-inline: 12px; border: 0; border-radius: 8px; background: none; cursor: pointer; }
 .sign-out:hover { background: var(--tint); }
 .icon { display: block; width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }

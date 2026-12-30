@@ -43,3 +43,7 @@ Open http://localhost:3000.
 - `app/api/kuwait-now` – the time and weather in Kuwait City, from [Open-Meteo](https://open-meteo.com/) (free for non-commercial use, CC BY 4.0).
 - `proxy.ts` – sends visitors to their language, and to the sign in screen when they are not signed in.
 - `Claude.md` – project rules.
+
+## Demo accounts
+
+`npm run demo-passwords` gives the three made-up demo accounts new random passwords. They are saved in `.env.demo-accounts`, which stays on your computer.

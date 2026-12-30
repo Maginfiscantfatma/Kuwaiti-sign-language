@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { CITIZEN, departmentName, type Details } from "@/lib/account";
+import { departmentName, roleOf, type Details } from "@/lib/account";
 import type { Locale } from "@/lib/i18n";
 import { getPortalText } from "@/lib/portalText";
 import { SignOutButton } from "../portal/SignOutButton";
@@ -26,7 +26,7 @@ export function ProfileView({ profile, lang }: { profile: Profile; lang: Locale 
   };
 
   const { name, email, department, dob, phone, id, boss } = profile;
-  const role = boss ? "manager" : department === CITIZEN ? "citizen" : "employee";
+  const role = roleOf({ boss, department });
   const birthday = new Date(`${dob}T00:00Z`).toLocaleDateString(lang === "ar" ? "ar-KW-u-nu-arab" : "en-GB", { dateStyle: "long", timeZone: "UTC" });
   const list = [
     [t.name, name],

@@ -3,5 +3,6 @@ export type Citizen = {
   /** The virtual number that links them to their requests, projects and results. */
   id: string;
   name: string;
+  department: string;
   boss: boolean;
 };

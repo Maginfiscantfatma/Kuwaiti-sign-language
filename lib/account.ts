@@ -9,6 +9,9 @@ export const departments: { id: string; name: Localized }[] = [
   { id: CITIZEN, name: { en: "Citizen (not employed yet)", ar: "مواطن (لم يتم توظيفه بعد)" } },
   ...agencies.map(({ id, name }) => ({ id, name })),
 ];
+/** What a person is on this site. */
+export const roleOf = ({ boss, department }: { boss: boolean; department: string }) =>
+  boss ? "manager" : department === CITIZEN ? "citizen" : "employee";
 export const departmentName = (id: string): Localized => departments.find((d) => d.id === id)?.name ?? { en: id, ar: id };
 
 /** Turns Arabic-Indic digits into 0-9. */
