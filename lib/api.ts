@@ -24,6 +24,13 @@ export const sendAccount = (method: "POST" | "PATCH" | "DELETE", path: string, b
     () => 0,
   );
 
+/** Saves your photo, or removes it when there is none. True when it worked. */
+export const sendPhoto = (photo: Blob | null) =>
+  fetch("/api/account/photo", photo ? { method: "PUT", headers: { "Content-Type": "image/jpeg" }, body: photo } : { method: "DELETE" }).then(
+    (response) => response.ok,
+    () => false,
+  );
+
 /** Opens a screen with a full page load, so nothing of the last person stays in memory. */
 export const startFresh = (path: string) => {
   window.location.assign(path);

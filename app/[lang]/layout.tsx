@@ -31,7 +31,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
   const { lang, t } = await getPage(params);
   const person = await currentPerson();
   // Only what the screens need goes to the browser.
-  const citizen = person && { id: person.id, name: person.name, department: person.department, boss: person.boss };
+  const citizen = person && { id: person.id, name: person.name, department: person.department, boss: person.boss, photo: person.photo };
   return (
     <html lang={lang} dir={dirOf(lang)} className={`${heading.variable} ${body.variable}`}>
       <body>

@@ -4,7 +4,7 @@ export type Outcome = "accepted" | "rejected";
 export const MAX_DETAILS = 600;
 
 /** Who sent something, for the manager. Null when the number belongs to no account. */
-export type Sender = { name: string; department: string } | null;
+export type Sender = { name: string; department: string; photo: string | null } | null;
 
 /** Parts that requests and projects share. */
 export type Sent = {

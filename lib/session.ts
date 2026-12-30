@@ -5,4 +5,6 @@ export type Citizen = {
   name: string;
   department: string;
   boss: boolean;
+  /** The current photo, or null. */
+  photo: string | null;
 };

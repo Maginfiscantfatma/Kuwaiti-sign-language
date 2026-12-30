@@ -3,6 +3,7 @@ import { db } from "@/lib/server/db";
 import { ApiError, bodyOf, detailsOf, emailOf, passwordOf, reply, replyToAnyone } from "@/lib/server/http";
 import { storedPassword } from "@/lib/server/password";
 import { auth } from "@/lib/server/person";
+import { removeAllPhotos } from "@/lib/server/photos";
 
 const NUMBER_TAKEN = "23505";
 
@@ -50,6 +51,7 @@ export const PATCH = (request: Request) =>
 /** DELETE: removes your account for good. The database removes everything linked to it. */
 export const DELETE = () =>
   reply(async ({ accountId }) => {
+    await removeAllPhotos(accountId);
     const { error } = await db().auth.admin.deleteUser(accountId);
     if (error) throw new Error(error.message);
     await (await auth()).signOut({ scope: "local" });

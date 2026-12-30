@@ -6,10 +6,12 @@ import { getPerson, type Person } from "./person";
 
 export { ApiError };
 
-/** Runs a route for anyone, and turns problems into clear replies. */
+/** Runs a route for anyone, sends what it gives back, and turns problems into clear replies. */
 export async function replyToAnyone(work: () => Promise<unknown>) {
   try {
-    return Response.json(await work(), { headers: { "Cache-Control": "no-store" } });
+    const result = await work();
+    if (result instanceof Response) return result;
+    return Response.json(result, { headers: { "Cache-Control": "no-store" } });
   } catch (error) {
     if (error instanceof ApiError) return Response.json({ error: error.message }, { status: error.status });
     console.error("Database request failed:", error instanceof Error ? error.message : error);

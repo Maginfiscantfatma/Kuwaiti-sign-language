@@ -9,7 +9,7 @@ import { ApiError } from "./errors";
 
 export type Person = Citizen & Details & { accountId: string; email: string };
 
-type Row = Details & { virtual_number: string; is_boss: boolean };
+type Row = Details & { virtual_number: string; is_boss: boolean; photo: string | null };
 
 export async function auth() {
   const jar = await cookies();
@@ -33,11 +33,11 @@ export const getPerson = cache(async (): Promise<Person | null> => {
   if (!data) return null;
   const { sub, email } = data.claims;
   const [row] = rows<Row[]>(
-    await db().from("profiles").select("name, department, dob, phone, virtual_number, is_boss").eq("id", sub),
+    await db().from("profiles").select("name, department, dob, phone, virtual_number, is_boss, photo").eq("id", sub),
   );
   if (!row) return null;
-  const { virtual_number, is_boss, ...details } = row;
-  return { ...details, id: virtual_number, boss: is_boss, accountId: sub, email: email ?? "" };
+  const { virtual_number, is_boss, photo, ...details } = row;
+  return { ...details, id: virtual_number, boss: is_boss, photo, accountId: sub, email: email ?? "" };
 });
 
 /** For screens: when the database does not answer, the person sees the sign in screen instead of a crash. */

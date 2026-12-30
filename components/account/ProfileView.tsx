@@ -7,8 +7,9 @@ import { SignOutButton } from "../portal/SignOutButton";
 import { DeleteAccount } from "./DeleteAccount";
 import { DetailsForm } from "./DetailsForm";
 import { PasswordForm } from "./PasswordForm";
+import { PhotoPicker } from "./PhotoPicker";
 
-export type Profile = Details & { id: string; email: string; boss: boolean };
+export type Profile = Details & { id: string; email: string; boss: boolean; photo: string | null };
 type Panel = "none" | "details" | "password" | "remove";
 
 /** Everything the person gave at sign up, with the ways to change it, log out or leave. */
@@ -25,7 +26,7 @@ export function ProfileView({ profile, lang }: { profile: Profile; lang: Locale 
     setNews(message);
   };
 
-  const { name, email, department, dob, phone, id, boss } = profile;
+  const { name, email, department, dob, phone, id, boss, photo } = profile;
   const role = roleOf({ boss, department });
   const birthday = new Date(`${dob}T00:00Z`).toLocaleDateString(lang === "ar" ? "ar-KW-u-nu-arab" : "en-GB", { dateStyle: "long", timeZone: "UTC" });
   const list = [
@@ -40,6 +41,7 @@ export function ProfileView({ profile, lang }: { profile: Profile; lang: Locale 
   ];
   return (
     <div className="profile">
+      <PhotoPicker name={name} number={id} photo={photo} boss={boss} lang={lang} />
       <p role="status" className="saved">{news}</p>
       {panel === "details" ? (
         <DetailsForm start={{ name, department, dob, phone }} onClose={close} lang={lang} />
