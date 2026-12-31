@@ -1,12 +1,12 @@
 "use client";
 import { useRouter } from "next/navigation";
+import { levelChart } from "@/lib/chartData";
 import type { Locale } from "@/lib/i18n";
 import { getPortalText } from "@/lib/portalText";
 import { startTest, useAttempts } from "@/lib/results";
 import { ButtonLink } from "../ButtonLink";
-import { AttemptTable } from "./AttemptTable";
+import { ChartGroup } from "../charts/ChartGroup";
 import { Loaded } from "./Loaded";
-import { ProgressChart } from "./ProgressChart";
 import { ResultCard } from "./ResultCard";
 import { useSignedIn } from "./SessionGate";
 
@@ -37,8 +37,7 @@ export function ResultsView({ lang }: { lang: Locale }) {
             <>
               <ResultCard attempt={latest} onStart={start} lang={lang} />
               <p className="notice">{test.trial}</p>
-              <ProgressChart attempts={attempts} lang={lang} />
-              <AttemptTable attempts={attempts} lang={lang} />
+              <ChartGroup charts={[levelChart(t.chart, attempts, "best", () => undefined, lang)]} lang={lang} />
             </>
           );
         }}

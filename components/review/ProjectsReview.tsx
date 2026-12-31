@@ -1,10 +1,12 @@
 "use client";
 import { useState } from "react";
+import { sentEntry, statusChart } from "@/lib/chartData";
 import { formatMoment } from "@/lib/dates";
 import type { Locale } from "@/lib/i18n";
 import { getPortalText } from "@/lib/portalText";
 import type { Project, ProjectStatus } from "@/lib/projects";
 import type { View } from "@/lib/reviewChoice";
+import { ChartGroup } from "../charts/ChartGroup";
 import { ProjectUpdates } from "../portal/ProjectUpdates";
 import { SaveFailed } from "../portal/SaveFailed";
 import { StatusTag } from "../portal/StatusTag";
@@ -12,7 +14,6 @@ import { DecisionForm } from "./DecisionForm";
 import { ReviewCard } from "./ReviewCard";
 import { ReviewTable } from "./ReviewTable";
 import { SenderLine } from "./SenderLine";
-import { StatusChart } from "./StatusChart";
 import { StatusFilter, type Shown } from "./StatusFilter";
 import { useDecide } from "./useDecide";
 
@@ -25,7 +26,10 @@ export function ProjectsReview({ projects, view, onNews, lang }: Props) {
   const [shown, setShown] = useState<Shown>("all");
   const { change, busy, failed } = useDecide("projects", onNews);
   if (!projects.length) return <p className="muted">{t.empty}</p>;
-  if (view === "diagram") return <StatusChart title={t.projectsByStatus} statuses={STATUSES} items={projects} lang={lang} />;
+  if (view === "diagram") {
+    const entry = (x: Project) => sentEntry(x, x.name, x.submittedBy, lang);
+    return <ChartGroup charts={[statusChart("project-status", t.projectsByStatus, STATUSES, projects, entry, lang)]} lang={lang} />;
+  }
 
   const list = projects.filter((x) => shown === "all" || x.status === shown);
   const card = (x: Project) => (

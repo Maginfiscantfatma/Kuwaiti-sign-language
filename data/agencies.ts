@@ -85,6 +85,7 @@ export const agencies: Agency[] = [
         ["Salary certificate", "طلب شهادة راتب"],
         ["Transfer to another workplace", "طلب نقل إلى جهة عمل أخرى"],
         ["Join a training course", "طلب الالتحاق بدورة تدريبية"],
+        ["Apply for a job", "تقديم على وظيفة"],
       ]),
     ],
   },

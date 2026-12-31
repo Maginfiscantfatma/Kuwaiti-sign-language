@@ -82,7 +82,8 @@ const en = {
   gate: { title: "Sign in first", text: "These screens open after you sign in." },
   sign: {
     region: "Sign language screen",
-    idle: "Move the mouse over a card to see its sign language.",
+    idleText: "Move the mouse over any text to see it in sign language.",
+    idleTouch: "Touch any text to see it in sign language.",
     hint: "Touch a hand button to see its sign language.",
     missing: "No sign from a trusted source yet",
     missingWhy: "We found no Kuwaiti or Arabic sign that we may use, and we don’t make signs up.",
@@ -94,6 +95,7 @@ const en = {
     show: (label: string) => `Show in sign language: ${label}`,
     reveal: "See the sign language",
     hide: "Hide the sign language",
+    hideShort: "Hide",
   },
   cartoon: {
     label: (label: string) => `Cartoon in sign language: ${label}`,
@@ -366,7 +368,8 @@ const ar: PortalText = {
   gate: { title: "سجّل الدخول أولاً", text: "تفتح هذه الشاشات بعد تسجيل الدخول." },
   sign: {
     region: "شاشة لغة الإشارة",
-    idle: "مرّر الفأرة على أي بطاقة لترى الشرح بلغة الإشارة.",
+    idleText: "مرّر الفأرة على أي نص لترى شرحه بلغة الإشارة.",
+    idleTouch: "المس أي نص لترى شرحه بلغة الإشارة.",
     hint: "المس زر اليد لترى شرح البطاقة بلغة الإشارة.",
     missing: "لا توجد إشارة من مصدر موثوق بعد",
     missingWhy: "لم نجد إشارة كويتية أو عربية يُسمح باستخدامها، ولا نخترع الإشارات.",
@@ -378,6 +381,7 @@ const ar: PortalText = {
     show: (label) => `اعرض بلغة الإشارة: ${label}`,
     reveal: "عرض لغة الإشارة",
     hide: "إخفاء لغة الإشارة",
+    hideShort: "إخفاء",
   },
   cartoon: {
     label: (label) => `رسم متحرك بلغة الإشارة: ${label}`,

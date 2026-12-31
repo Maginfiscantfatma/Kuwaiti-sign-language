@@ -22,9 +22,8 @@ export function NavLinks({ lang }: { lang: Locale }) {
     { href: `/${lang}/home`, label: getHomeText(lang).title, current: pathname === `/${lang}/home` },
     { href: agencies, label: t.agencies, current: pathname.startsWith(agencies) && !inReference && !inReview },
     { href: reference, label: t.reference, current: inReference },
-    citizen.boss
-      ? { href: review, label: t.review, current: inReview }
-      : { href: `/${lang}/requests`, label: t.requests, current: pathname === `/${lang}/requests` },
+    ...(citizen.boss ? [{ href: review, label: t.review, current: inReview }] : []),
+    { href: `/${lang}/requests`, label: t.requests, current: pathname === `/${lang}/requests` },
   ];
   return (
     <nav className="nav" aria-label={getMessages(lang).mainNav}>

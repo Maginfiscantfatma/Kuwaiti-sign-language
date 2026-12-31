@@ -9,15 +9,16 @@ export type Preview = { clipKey: string; label: string };
 /** On smaller screens the signer is above the list, so a click also scrolls up to it. */
 export const SIGNER_ABOVE = "(max-width: 960px)";
 
-const PreviewContext = createContext<(preview: Preview) => void>(() => {});
+const PreviewContext = createContext<((preview: Preview) => void) | null>(null);
+/** Null outside the reference, where the sign box explains instead. */
 export const useSignPreview = () => useContext(PreviewContext);
 
-/** `first` is explained from the start. Without `canHide` the signer always stays. */
-type Props = { first: Preview; canHide?: boolean; lang: Locale; children: ReactNode };
+/** `first` is explained from the start. */
+type Props = { first: Preview; lang: Locale; children: ReactNode };
 
-/** A list with the signer beside it. The mouse or a hand button chooses what the signer explains. */
-export function SignPreview({ first, canHide, lang, children }: Props) {
-  const [preview, setPreview] = useState<Preview | null>(first);
+/** The Deaf reference: a list with a signer that always stays beside it. The mouse or a hand button chooses what the signer explains. */
+export function SignPreview({ first, lang, children }: Props) {
+  const [preview, setPreview] = useState(first);
   const signer = useRef<HTMLElement>(null);
   const t = getPortalText(lang).sign;
   const show = (next: Preview) => {
@@ -32,16 +33,9 @@ export function SignPreview({ first, canHide, lang, children }: Props) {
           <p className="preview-hint muted">{t.hint}</p>
           {children}
         </div>
-        <aside ref={signer} className={`preview${preview ? "" : " is-hidden"}`} aria-label={t.region} aria-live="polite">
-          {preview ? (
-            <>
-              <p className="preview-title">{preview.label}</p>
-              <SignStage clipKey={preview.clipKey} label={preview.label} lang={lang} />
-              {canHide && <button type="button" className="btn btn-plain" onClick={() => setPreview(null)}>{t.hide}</button>}
-            </>
-          ) : (
-            <p className="preview-idle">{t.idle}</p>
-          )}
+        <aside ref={signer} className="preview" aria-label={t.region} aria-live="polite">
+          <p className="preview-title">{preview.label}</p>
+          <SignStage clipKey={preview.clipKey} label={preview.label} lang={lang} />
         </aside>
       </div>
     </PreviewContext>

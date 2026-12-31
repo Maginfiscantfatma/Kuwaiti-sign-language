@@ -16,27 +16,25 @@ export function ItemList({ agency, lang }: { agency: Agency; lang: Locale }) {
     { kind: "request", title: t.requests },
   ];
   const first = agency.items.find((i) => i.kind === "question") ?? agency.items[0];
-  return (
-    <SignPreview first={{ clipKey: `item:${agency.id}:${first.id}`, label: first.label[lang] }} canHide={agency.id !== REFERENCE} lang={lang}>
-      {groups.map(({ kind, title }) => (
-        <section key={kind} className="item-group">
-          <h2>{title}</h2>
-          <ul>
-            {agency.items.filter((i) => i.kind === kind).map((item) => (
-              <li key={item.id}>
-                <SignLink
-                  row
-                  href={`/${lang}/agencies/${agency.id}/${item.id}`}
-                  icon={iconFor(item)}
-                  label={item.label[lang]}
-                  clipKey={`item:${agency.id}:${item.id}`}
-                  lang={lang}
-                />
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))}
-    </SignPreview>
-  );
+  const list = groups.map(({ kind, title }) => (
+    <section key={kind} className="item-group">
+      <h2>{title}</h2>
+      <ul>
+        {agency.items.filter((i) => i.kind === kind).map((item) => (
+          <li key={item.id}>
+            <SignLink
+              row
+              href={`/${lang}/agencies/${agency.id}/${item.id}`}
+              icon={iconFor(item)}
+              label={item.label[lang]}
+              clipKey={`item:${agency.id}:${item.id}`}
+              lang={lang}
+            />
+          </li>
+        ))}
+      </ul>
+    </section>
+  ));
+  if (agency.id !== REFERENCE) return list;
+  return <SignPreview first={{ clipKey: `item:${agency.id}:${first.id}`, label: first.label[lang] }} lang={lang}>{list}</SignPreview>;
 }

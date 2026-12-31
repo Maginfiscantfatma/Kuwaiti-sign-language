@@ -5,7 +5,8 @@ import { percent } from "@/lib/percent";
 import { getPortalText } from "@/lib/portalText";
 import { bestScore, PASS, type PersonAttempt } from "@/lib/results";
 import type { View } from "@/lib/reviewChoice";
-import { BarChart } from "./BarChart";
+import { levelChart } from "@/lib/chartData";
+import { ChartGroup } from "../charts/ChartGroup";
 import { ReviewTable } from "./ReviewTable";
 import { SenderLine } from "./SenderLine";
 
@@ -17,19 +18,7 @@ export function ResultsReview({ attempts, view, lang }: { attempts: PersonAttemp
   const outcome = (score: number) => (score >= PASS ? `✓ ${r.passed}` : `✕ ${r.failed}`);
 
   if (view === "diagram") {
-    const bars = levels.map(({ id }) => {
-      const taken = attempts.filter((a) => a.level === id);
-      const passed = taken.filter((a) => a.score >= PASS).length;
-      const average = taken.length ? Math.round(taken.reduce((sum, a) => sum + a.score, 0) / taken.length) : 0;
-      return {
-        key: id,
-        label: levelName(id),
-        value: average,
-        text: taken.length ? percent(average, lang) : t.notTaken,
-        tip: t.testsTip(num(taken.length, lang), num(passed, lang)),
-      };
-    });
-    return <BarChart title={t.averages} note={r.passLine(percent(PASS, lang))} bars={bars} max={100} />;
+    return <ChartGroup charts={[levelChart(t.averages, attempts, "average", (a) => a.from?.name ?? a.citizenId, lang)]} lang={lang} />;
   }
 
   if (view === "table") {

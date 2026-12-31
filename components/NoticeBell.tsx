@@ -18,7 +18,7 @@ function Bell({ citizen, lang }: { citizen: Citizen; lang: Locale }) {
   const count = useNotices(citizen).data?.filter((n) => n.isNew).length ?? 0;
   const label = count ? t.bell(num(count, lang)) : t.noBell;
   return (
-    <Link href={`/${lang}/home#replies`} className="bell" aria-label={label} title={label}>
+    <Link href={citizen.boss ? `/${lang}/agencies/review` : `/${lang}/requests#replies`} className="bell" aria-label={label} title={label}>
       <Icon name="bell" />
       {count > 0 && <span className="bell-count">{num(count, lang)}</span>}
     </Link>

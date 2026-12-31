@@ -1,19 +1,18 @@
 "use client";
 import { useState } from "react";
-import { agencies } from "@/data/agencies";
+import { agencyChart, requestTitle, sentEntry, statusChart } from "@/lib/chartData";
 import { formatMoment } from "@/lib/dates";
-import { num, type Locale } from "@/lib/i18n";
+import type { Locale } from "@/lib/i18n";
 import { getPortalText } from "@/lib/portalText";
 import { referenceOf, requestNames, type SentRequest } from "@/lib/requests";
 import type { View } from "@/lib/reviewChoice";
+import { ChartGroup } from "../charts/ChartGroup";
 import { SaveFailed } from "../portal/SaveFailed";
 import { StatusTag } from "../portal/StatusTag";
-import { BarChart } from "./BarChart";
 import { DecisionForm } from "./DecisionForm";
 import { ReviewCard } from "./ReviewCard";
 import { ReviewTable } from "./ReviewTable";
 import { SenderLine } from "./SenderLine";
-import { StatusChart } from "./StatusChart";
 import { StatusFilter, type Shown } from "./StatusFilter";
 import { useDecide } from "./useDecide";
 
@@ -28,19 +27,12 @@ export function RequestsReview({ requests, view, onNews, lang }: Props) {
   if (!requests.length) return <p className="muted">{t.empty}</p>;
 
   if (view === "diagram") {
-    const byAgency = agencies
-      .map(({ id, name }) => {
-        const own = requests.filter((x) => x.key.startsWith(`${id}:`));
-        const waiting = own.filter((x) => x.status === "review").length;
-        return { key: id, label: name[lang], value: own.length, text: num(own.length, lang), tip: t.waitingTip(num(waiting, lang)) };
-      })
-      .filter((bar) => bar.value > 0)
-      .sort((a, b) => b.value - a.value);
+    const entry = (x: SentRequest) => sentEntry(x, requestTitle(x, lang), x.citizenId, lang);
     return (
-      <div className="charts">
-        <StatusChart title={t.byStatus} statuses={STATUSES} items={requests} lang={lang} />
-        <BarChart title={t.byAgency} bars={byAgency} />
-      </div>
+      <ChartGroup
+        charts={[statusChart("request-status", t.byStatus, STATUSES, requests, entry, lang), agencyChart(t.byAgency, requests, entry, lang)]}
+        lang={lang}
+      />
     );
   }
 

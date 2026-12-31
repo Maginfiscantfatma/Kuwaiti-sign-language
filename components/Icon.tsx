@@ -27,9 +27,22 @@ const PATHS = {
   play: "M8 5.500v13l10.500-6.500z",
   bell: "M6 17V11a6 6 0 0 1 12 0v6l1.500 1.500h-15zM10 21h4M12 5V3",
   clock: "M12 3a9 9 0 1 0 .01 0M12 7.500V12l3 2",
+  cross: "M4 5h16v14H4zM9 9l6 6M15 9l-6 6",
+  flag: "M6 21V4M6 5h12l-3 4 3 4H6",
+  back: "M9 6L4 11l5 5M4 11h10a5 5 0 0 1 0 10h-3",
+  numbers: "M9 4L7 20M17 4l-2 16M4 9h16M3.500 15h16",
+  chat: "M4 5h16v11H11l-5 4v-4H4zM8 9h8M8 12h5",
+  dots: "M5 10.500a1.500 1.500 0 1 0 .01 0M12 10.500a1.500 1.500 0 1 0 .01 0M19 10.500a1.500 1.500 0 1 0 .01 0",
+  circle: "M12 3a9 9 0 1 0 .01 0M12 3v9h9M12 12l-6.500 6.500",
+  pyramid: "M12 4L3 20h18zM8.700 10h6.600M5.800 15h12.400",
+  columns: "M5 20v-7h3v7zM10.500 20V5h3v15zM16 20v-10h3v10zM3 20h18",
+  rows: "M4 5h7v3H4zM4 10.500h15v3H4zM4 16h10v3H4zM4 3v18",
+  palette: "M12 3a9 9 0 1 0 0 18c2 0 2-1.500 1.500-2.500-.6-1.500.5-2.500 2-2.500H18c2 0 3-1.500 3-4 0-5-4-9-9-9zM7.500 11h.01M10 7h.01M14.500 7h.01M17 10.500h.01",
 } as const;
 
 export type IconName = keyof typeof PATHS;
+
+export const iconPath = (name: IconName) => PATHS[name];
 
 export function Icon({ name }: { name: IconName }) {
   return (

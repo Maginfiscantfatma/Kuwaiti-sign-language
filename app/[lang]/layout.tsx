@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Alexandria, IBM_Plex_Sans_Arabic } from "next/font/google";
 import { CitizenProvider } from "@/components/portal/SessionGate";
+import { SignBox } from "@/components/signbox/SignBox";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteTop } from "@/components/SiteTop";
 import { roleOf } from "@/lib/account";
@@ -43,6 +44,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
         <CitizenProvider citizen={citizen}>
           <SiteTop lang={lang} />
           <main id="main">{children}</main>
+          <SignBox lang={lang} />
         </CitizenProvider>
         <SiteFooter lang={lang} />
       </body>

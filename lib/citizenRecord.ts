@@ -19,14 +19,14 @@ export type StaffRow = {
 
 const SERVICE_YEARS = 30;
 const FIRST_JOB_AGE = 21;
-const JOBS: Record<string, Localized> = {
+export const JOBS: Record<string, Localized> = {
   "data-entry": { en: "Data entry clerk", ar: "مدخل بيانات" },
   archive: { en: "Archive clerk", ar: "موظف أرشيف" },
   designer: { en: "Graphic designer", ar: "مصمم جرافيك" },
   accountant: { en: "Accountant", ar: "محاسب" },
   "lab-technician": { en: "Lab technician", ar: "فني مختبر" },
 };
-const COURSES: Record<string, Localized> = {
+export const COURSES: Record<string, Localized> = {
   "computer-basics": { en: "Computer basics", ar: "أساسيات الحاسوب" },
   "customer-service": { en: "Customer service", ar: "خدمة المراجعين" },
   "time-management": { en: "Time management", ar: "إدارة الوقت" },
