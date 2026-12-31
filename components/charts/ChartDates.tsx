@@ -26,8 +26,9 @@ export function ChartDates({ slices, picked, dated, onAll, lang }: Props) {
       </header>
       {rows.length === 0 && <p className="muted">{t.noDates}</p>}
       <ul>
-        {rows.slice(0, shown).map(({ s, entry }) => (
-          <li key={`${s.key} ${entry.id} ${entry.who}`}>
+        {rows.map(({ s, entry }, i) => (
+          // The paper has them all.
+          <li className={i < shown ? undefined : "only-print"} key={`${s.key} ${entry.id} ${entry.who}`}>
             <span className="legend-icon" style={{ background: s.color, color: inkOn(s.color) }}><Icon name={s.icon} /></span>
             <div>
               <strong><bdi>{entry.title}</bdi></strong>

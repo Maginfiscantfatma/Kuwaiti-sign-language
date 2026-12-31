@@ -6,7 +6,7 @@ import type { ProjectStatus } from "./projects";
 const en = {
   notice:
     "This is a virtual demo, not an official government site. Every name, number and answer is made up.",
-  nav: { agencies: "Agencies", reference: "Deaf Reference", review: "Review", requests: "My requests", signOut: "Log out" },
+  nav: { agencies: "Agencies", reference: "Deaf Reference", review: "Data", requests: "My requests", signOut: "Log out" },
   login: {
     title: "Peace be upon you, and God’s mercy and blessings",
     greeter: "A cartoon Kuwaiti man in a dishdasha, ghutra and iqal. He salutes, makes a half circle with his index finger and thumb on the right of his chest, points up, then takes something from above his head with both hands and gives it to you.",
@@ -248,7 +248,9 @@ const en = {
     saveFailed: "It was not saved. It may have just changed. Read it again, or check your connection, then try again.",
   },
   review: {
-    title: "Manager’s page",
+    title: "Data",
+    print: "Print the data",
+    printedAt: "Printed:",
     intro: "See everyone’s requests, test results and projects. Accept or reject what is waiting. The sender sees your message.",
     pickTopic: "What to show",
     topics: { requests: "Requests", results: "Test results", projects: "Projects" },
@@ -291,7 +293,7 @@ export type PortalText = typeof en;
 
 const ar: PortalText = {
   notice: "هذا موقع افتراضي للتجربة وليس موقعاً حكومياً رسمياً. كل الأسماء والأرقام والإجابات غير حقيقية.",
-  nav: { agencies: "الجهات", reference: "مرجع الصم", review: "المراجعة", requests: "طلباتي", signOut: "تسجيل الخروج" },
+  nav: { agencies: "الجهات", reference: "مرجع الصم", review: "بيانات", requests: "طلباتي", signOut: "تسجيل الخروج" },
   login: {
     title: "السلام عليكم ورحمة الله وبركاته",
     greeter: "رجل كويتي كرتوني يلبس الدشداشة والغترة والعقال. يؤدي التحية العسكرية، ثم يصنع نصف دائرة بالسبابة والإبهام على صدره الأيمن، ثم يشير بالسبابة إلى الأعلى، ثم كأنه يمسك شيئاً بيديه من فوق رأسه ويعطيك إياه.",
@@ -525,7 +527,9 @@ const ar: PortalText = {
     saveFailed: "لم يُحفظ. ربما تغيّر للتو، فاقرأه من جديد أو تأكد من الاتصال ثم حاول مرة أخرى.",
   },
   review: {
-    title: "صفحة المدير",
+    title: "بيانات",
+    print: "طباعة البيانات",
+    printedAt: "تاريخ الطباعة:",
     intro: "شاهد طلبات الجميع ونتائج اختباراتهم ومشاريعهم. اقبل ما ينتظر الرد أو ارفضه. تظهر رسالتك لمقدّم الطلب.",
     pickTopic: "ماذا تريد أن ترى",
     topics: { requests: "الطلبات", results: "نتائج الاختبارات", projects: "المشاريع" },

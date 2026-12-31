@@ -379,6 +379,8 @@ path.sleeve-edge:not([stroke-width]), path.sleeve-fill:not([stroke-width]) { str
 .columns { --tall: 220px; position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); align-items: end; }
 .columns::after { content: ""; position: absolute; inset-inline: 0; inset-block-end: 37px; border-block-start: 1px solid var(--field); }
 .columns > div { display: grid; justify-items: center; gap: 4px; font-size: 0.95rem; }
+/* Above the pass line, so the line never crosses a number. */
+.columns strong { position: relative; z-index: 2; padding-inline: 4px; background: #fff; }
 .columns .icon { margin-block: 5px; }
 .column { box-shadow: inset 0 0 0 1px #0000001f; width: min(70%, 44px); border-radius: 4px 4px 0 0; }
 .pass-line { position: absolute; z-index: 1; inset-inline: 0; border-block-start: 2px solid var(--ink); pointer-events: none; }
@@ -447,4 +449,33 @@ path.sleeve-edge:not([stroke-width]), path.sleeve-fill:not([stroke-width]) { str
   .sign-box .sign-stage-empty { grid-template-columns: 90px minmax(0, 1fr); align-items: center; padding: 6px 12px 0; }
   .sign-box .sign-stage-empty p { order: 0; margin: 0; text-align: start; }
   .sign-box .sign-stage-empty svg { width: 90px; }
+}
+
+/* Printing */
+.print-button { justify-self: start; gap: 10px; }
+.print-line, .only-print { display: none; }
+@media print {
+  @page { margin: 14mm; }
+  * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  body { display: block; min-height: 0; background: #fff; font-size: 11pt; }
+  .site-top, .site-footer, .sign-box, .sign-box-open, .skip-link, .print-button, .no-print, .review-choices, .review-news, .chart-tools, .color-panel, .form, .actions, .page-heading p, .chart-dates .btn, .chart-dates header .muted { display: none !important; }
+  .wrap.page { max-width: none; padding: 0; }
+  .page-heading { margin-block-end: 6px; }
+  .print-line { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; padding-block-end: 8px; border-block-end: 2px solid var(--main); }
+  .chart-dates li.only-print { display: flex; }
+  .charts { display: block; }
+  .chart { margin-block-end: 18px; padding: 14px; }
+  .chart-body { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .chart-body, .chart-dates li, .review-card, .review-table tr { break-inside: avoid; }
+  .chart-dates, .chart-dates ul { display: block; }
+  .chart h2, .chart h3 { break-after: avoid; }
+  .part.is-dim { opacity: 1; }
+  .table-scroll { overflow: visible; padding: 0; border: 0; }
+  .review-table { min-width: 0; font-size: 9.500pt; }
+  .review-table caption { display: none; }
+  .status-filter .field { display: flex; align-items: center; gap: 8px; }
+  .status-filter select { width: auto; min-height: 0; padding: 0; border: 0; appearance: none; }
+  .review-list { display: block; }
+  .review-card { height: auto; margin-block-end: 12px; }
+  [data-signed] { outline: none !important; }
 }

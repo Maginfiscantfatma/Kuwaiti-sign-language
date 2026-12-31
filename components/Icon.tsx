@@ -30,6 +30,7 @@ const PATHS = {
   mail: "M3 6h18v13H3zM3 7l9 7 9-7",
   calendar: "M4 6h16v14H4zM4 10.500h16M8 3.500V8M16 3.500V8M8 14h.01M12 14h.01M16 14h.01",
   phone: "M7 3h10v18H7zM11 18h2",
+  printer: "M7 8V3h10v5M7 17H4V8h16v9h-3M7 14h10v7H7zM17 11h.01",
   cross: "M4 5h16v14H4zM9 9l6 6M15 9l-6 6",
   flag: "M6 21V4M6 5h12l-3 4 3 4H6",
   back: "M9 6L4 11l5 5M4 11h10a5 5 0 0 1 0 10h-3",

@@ -18,7 +18,7 @@ export function ReviewTable({ caption, columns, rows, lang }: Props) {
         <thead>
           <tr>
             {columns.map((c) => <th key={c} scope="col">{c}</th>)}
-            {opens && <th scope="col">{t.action}</th>}
+            {opens && <th className="no-print" scope="col">{t.action}</th>}
           </tr>
         </thead>
         <tbody>
@@ -27,7 +27,7 @@ export function ReviewTable({ caption, columns, rows, lang }: Props) {
               <tr>
                 {cells.map((cell, i) => <td key={i}>{cell}</td>)}
                 {more && (
-                  <td>
+                  <td className="no-print">
                     <button type="button" className="btn btn-plain" aria-expanded={open === id} aria-label={`${open === id ? t.close : t.open}: ${name}`} onClick={() => setOpen(open === id ? null : id)}>
                       {open === id ? t.close : t.open}
                     </button>
