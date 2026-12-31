@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { Alexandria, IBM_Plex_Sans_Arabic } from "next/font/google";
 import { CitizenProvider } from "@/components/portal/SessionGate";
-import { KuwaitNowBar } from "@/components/kuwait-now/KuwaitNowBar";
 import { SiteFooter } from "@/components/SiteFooter";
-import { SiteHeader } from "@/components/SiteHeader";
+import { SiteTop } from "@/components/SiteTop";
+import { roleOf } from "@/lib/account";
 import { dirOf, locales } from "@/lib/i18n";
 import { getPage } from "@/lib/page";
 import { currentPerson } from "@/lib/server/person";
+import "../themes.css";
 import "../globals.css";
 import "../portal.css";
 
@@ -34,13 +35,13 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
   const citizen = person && { id: person.id, name: person.name, department: person.department, boss: person.boss, photo: person.photo };
   return (
     <html lang={lang} dir={dirOf(lang)} className={`${heading.variable} ${body.variable}`}>
-      <body>
+      {/* The role picks the colours, see themes.css. */}
+      <body data-role={person ? roleOf(person) : undefined}>
         <a href="#main" className="skip-link">
           {t.skip}
         </a>
-        <KuwaitNowBar lang={lang} />
         <CitizenProvider citizen={citizen}>
-          <SiteHeader lang={lang} />
+          <SiteTop lang={lang} />
           <main id="main">{children}</main>
         </CitizenProvider>
         <SiteFooter lang={lang} />

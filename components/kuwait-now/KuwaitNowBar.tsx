@@ -5,7 +5,7 @@ import { KuwaitClock } from "./KuwaitClock";
 import { useKuwaitNow } from "./useKuwaitNow";
 import { WeatherNow } from "./WeatherNow";
 
-/** The strip at the top of every screen: Kuwait City's time and weather. */
+/** The strip at the top of every screen: Kuwait City's weather and time. */
 export function KuwaitNowBar({ lang }: { lang: Locale }) {
   const { now, weather, loaded } = useKuwaitNow();
   const t = getWeatherText(lang);
@@ -13,9 +13,9 @@ export function KuwaitNowBar({ lang }: { lang: Locale }) {
     <section className="now-bar" aria-label={t.region}>
       <div className="wrap">
         <span className="now-city">{t.city}</span>
-        {now && <KuwaitClock now={now} lang={lang} />}
         {weather && <WeatherNow weather={weather} lang={lang} />}
         {loaded && !weather && <span>{t.unavailable}</span>}
+        {now && <KuwaitClock now={now} lang={lang} />}
         <a className="now-source" href="https://open-meteo.com/">{t.source}</a>
       </div>
     </section>

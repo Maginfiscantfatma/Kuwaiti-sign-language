@@ -1,0 +1,101 @@
+/*
+ * The colours of the site. Visitors get the mix. After signing in, each kind of person gets their own:
+ * citizens without a job light greys, employees light greens, and the manager rich golds.
+ * Red (--danger) is only for mistakes and deleting, and is the same for everyone.
+ */
+:root {
+  --main: #6f4826;
+  --main-deep: #523318;
+  --ink: #33231a;
+  --muted: #65574c;
+  --field: #93857a;
+  --line: #ddd7cf;
+  --tint: #f0e9dd;
+  --accent: #4d7036;
+  --soft: #eaf3e2;
+  --soft-2: #dcebd0;
+  --soft-3: #a9cc8f;
+  --page: #f6f5f3;
+  --glow-1: #dcebd0;
+  --glow-2: #e4efdb;
+  --wave-1: #dcebd0;
+  --wave-2: #a9cc8f;
+  --wave-3: #d2a548;
+  --banner: radial-gradient(50% 80% at 10% 0%, #f3dfb0b3, transparent), radial-gradient(60% 80% at 95% 20%, #cfe3bd99, transparent), #fff;
+  /* Light on the right, dark on the left, in both languages. The light part ends before the words. */
+  --button: linear-gradient(to left, #c3922e, #906519 20px, #5c3e0c);
+  --button-hover: linear-gradient(to left, #ab7e24, #7d5714 20px, #4c3309);
+}
+
+body[data-role="citizen"] {
+  --main: #4d5966;
+  --main-deep: #3c4753;
+  --ink: #262d35;
+  --muted: #56606b;
+  --field: #7f8b97;
+  --line: #d5dbe1;
+  --tint: #e6eaee;
+  --accent: #5b6875;
+  --soft: #eef1f4;
+  --soft-2: #dfe5ea;
+  --soft-3: #b4c0cb;
+  --page: #f3f5f7;
+  --glow-1: #dde3e9;
+  --glow-2: #e6e8f0;
+  --wave-1: #dfe5ea;
+  --wave-2: #bcc8d2;
+  --wave-3: #94a4b3;
+  --banner: radial-gradient(50% 90% at 8% 0%, #dcdfea, transparent), radial-gradient(60% 90% at 96% 10%, #d3dde5, transparent), #f9fafb;
+  --button: linear-gradient(to left, #94a4b3, #5b6875 20px, #38434e);
+  --button-hover: linear-gradient(to left, #8192a2, #4d5966 20px, #2c353e);
+}
+
+body[data-role="employee"] {
+  --main: #3f6d33;
+  --main-deep: #315a2a;
+  --ink: #20301c;
+  --muted: #4e6047;
+  --field: #74896a;
+  --line: #cfe0c5;
+  --tint: #e2f0d9;
+  --accent: #2f7355;
+  --soft: #ebf6e4;
+  --soft-2: #d8edcb;
+  --soft-3: #a3d18b;
+  --page: #f4faf0;
+  --glow-1: #d3eecb;
+  --glow-2: #d5f0e2;
+  --wave-1: #d9efcc;
+  --wave-2: #aedb98;
+  --wave-3: #7fc4a0;
+  --banner: radial-gradient(50% 90% at 8% 0%, #d2f0e0, transparent), radial-gradient(60% 90% at 96% 10%, #dcf2c6, transparent), #fbfef9;
+  --button: linear-gradient(to left, #82b964, #47782f 20px, #2b5422);
+  --button-hover: linear-gradient(to left, #70a653, #3b6726 20px, #22451b);
+}
+
+body[data-role="manager"] {
+  --main: #70500e;
+  --main-deep: #4b3408;
+  --ink: #33240a;
+  --muted: #68531f;
+  --field: #94803f;
+  --line: #e2cd98;
+  --tint: #f3e4bd;
+  --accent: #8a5f12;
+  --soft: #faf0d6;
+  --soft-2: #f1dfae;
+  --soft-3: #d8b45a;
+  --page: #faf5e8;
+  --glow-1: #ecd59b;
+  --glow-2: #f3e2b6;
+  --wave-1: #ecd59b;
+  --wave-2: #d6ae4c;
+  --wave-3: #b0822a;
+  --banner: linear-gradient(120deg, #4b3408, #8a6217 45%, #6d4c0f 70%, #94691a);
+  --banner-ink: #fff;
+  --button: linear-gradient(to left, #d6ae4c, #8f6518 20px, #4b3408);
+  --button-hover: linear-gradient(to left, #c3992f, #7b5710 20px, #3a2805);
+}
+body[data-role="manager"] .banner { border-color: #d6ae4c; }
+body[data-role="manager"] .banner .btn-primary { background: linear-gradient(to left, #f7e7b8, #dcb95f) border-box; color: #33240a; }
+body[data-role="manager"] .icon-tile { background: linear-gradient(135deg, #a87a20, #5c410b); }

@@ -1,16 +1,16 @@
 "use client";
 import { useRouter } from "next/navigation";
-import { useRef, useState, type ChangeEvent } from "react";
+import { useRef, useState, type ChangeEvent, type ReactNode } from "react";
 import { sendPhoto } from "@/lib/api";
 import type { Locale } from "@/lib/i18n";
 import { squarePhoto } from "@/lib/photo";
 import { getPortalText } from "@/lib/portalText";
 import { Avatar } from "../Avatar";
 
-type Props = { name: string; number: string; photo: string | null; boss: boolean; lang: Locale };
+type Props = { name: string; number: string; photo: string | null; boss: boolean; children: ReactNode; lang: Locale };
 
-/** Your photo, with the ways to add, change or remove it. */
-export function PhotoPicker({ name, number, photo, boss, lang }: Props) {
+/** Your photo beside the children, with the ways to add, change or remove it. */
+export function PhotoPicker({ name, number, photo, boss, children, lang }: Props) {
   const t = getPortalText(lang).photo;
   const router = useRouter();
   const input = useRef<HTMLInputElement>(null);
@@ -50,6 +50,7 @@ export function PhotoPicker({ name, number, photo, boss, lang }: Props) {
     <section className="photo-picker" aria-label={t.title}>
       <Avatar name={name} number={number} photo={photo} size="large" />
       <div>
+        {children}
         <p>{boss ? t.whoManager : t.who} {t.madeUp}</p>
         <input ref={input} type="file" accept="image/*" hidden aria-label={t.title} onChange={pick} />
         <div className="actions">

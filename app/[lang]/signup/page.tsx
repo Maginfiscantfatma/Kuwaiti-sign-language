@@ -14,6 +14,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function SignUpPage({ params }: Props) {
   const { lang } = await getPage(params);
-  if (await currentPerson()) redirect(`/${lang}/agencies`);
+  if (await currentPerson()) redirect(`/${lang}/home`);
   return <AuthScreen lang={lang}><SignUpForm lang={lang} /></AuthScreen>;
 }

@@ -25,6 +25,8 @@ const PATHS = {
   lock: "M6 11h12v9H6zM8.500 11V8a3.500 3.500 0 0 1 7 0v3",
   pause: "M9 6v12M15 6v12",
   play: "M8 5.500v13l10.500-6.500z",
+  bell: "M6 17V11a6 6 0 0 1 12 0v6l1.500 1.500h-15zM10 21h4M12 5V3",
+  clock: "M12 3a9 9 0 1 0 .01 0M12 7.500V12l3 2",
 } as const;
 
 export type IconName = keyof typeof PATHS;

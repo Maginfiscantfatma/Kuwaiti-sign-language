@@ -1,4 +1,4 @@
-import type { Agency, Item, Tool } from "@/data/agencies";
+import { REFERENCE, type Agency, type Item, type Tool } from "@/data/agencies";
 import type { Locale } from "@/lib/i18n";
 import { getPortalText } from "@/lib/portalText";
 import type { IconName } from "../Icon";
@@ -15,8 +15,9 @@ export function ItemList({ agency, lang }: { agency: Agency; lang: Locale }) {
     { kind: "question", title: t.questions },
     { kind: "request", title: t.requests },
   ];
+  const first = agency.items.find((i) => i.kind === "question") ?? agency.items[0];
   return (
-    <SignPreview lang={lang}>
+    <SignPreview first={{ clipKey: `item:${agency.id}:${first.id}`, label: first.label[lang] }} canHide={agency.id !== REFERENCE} lang={lang}>
       {groups.map(({ kind, title }) => (
         <section key={kind} className="item-group">
           <h2>{title}</h2>

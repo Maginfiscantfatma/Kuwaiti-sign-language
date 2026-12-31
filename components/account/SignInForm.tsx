@@ -20,7 +20,7 @@ export function SignInForm({ lang }: { lang: Locale }) {
     setBusy(true);
     setProblem("");
     const status = await sendAccount("POST", "/session", { email, password });
-    if (status === 200) return startFresh(`/${lang}/agencies`);
+    if (status === 200) return startFresh(`/${lang}/home`);
     setProblem(status === 401 ? t.wrong : status === 429 ? account.tooMany : account.failed);
     setBusy(false);
   };

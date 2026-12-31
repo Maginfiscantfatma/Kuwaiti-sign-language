@@ -1,23 +1,22 @@
 "use client";
-import { CITIZEN, departmentName, roleOf } from "@/lib/account";
+import { usePathname } from "next/navigation";
+import { aboutPerson } from "@/lib/about";
 import type { Locale } from "@/lib/i18n";
-import { getPortalText } from "@/lib/portalText";
 import { Avatar } from "./Avatar";
 import { useCitizen } from "./portal/SessionGate";
 
-/** The signed-in person above the site name: photo, name, role and department. */
+/** The signed-in person under the site name: photo, name, role and department in one frame. The home page shows them itself. */
 export function UserName({ lang }: { lang: Locale }) {
   const citizen = useCitizen();
-  if (!citizen) return null;
-  const department = departmentName(citizen.department)[lang];
-  const role = getPortalText(lang).account.roles[roleOf(citizen)];
-  // "Citizen (not employed yet)" already says both.
-  const about = citizen.department === CITIZEN && !citizen.boss ? department : `${role}${lang === "ar" ? "، " : ", "}${department}`;
+  const onHome = usePathname() === `/${lang}/home`;
+  if (!citizen || onHome) return null;
   return (
-    <p className="wrap user-name">
+    <div className="user-name">
       <Avatar name={citizen.name} number={citizen.id} photo={citizen.photo} />
-      <strong><bdi>{citizen.name}</bdi></strong>
-      <span className="user-role">{about}</span>
-    </p>
+      <p>
+        <strong><bdi>{citizen.name}</bdi></strong>
+        <span>{aboutPerson(citizen, lang)}</span>
+      </p>
+    </div>
   );
 }

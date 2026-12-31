@@ -47,9 +47,12 @@ const agency = (id: string, name: Text, icon: IconName, asks: Question[], wants:
   items: [...questions(asks), ...requests(wants)],
 });
 
+/** The Deaf reference. Its signs always stay on the screen. */
+export const REFERENCE = "deaf-reference";
+
 export const agencies: Agency[] = [
   {
-    id: "deaf-reference",
+    id: REFERENCE,
     name: say(["Deaf and Mute Reference", "مرجع الصم والبكم"]),
     icon: "hand",
     items: [

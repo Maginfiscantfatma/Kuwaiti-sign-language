@@ -34,7 +34,7 @@ export function SignUpForm({ lang }: { lang: Locale }) {
     }
     setBusy(true);
     const status = await sendAccount("POST", "", { ...clean, email, password });
-    if (status === 200) return startFresh(`/${lang}/agencies`);
+    if (status === 200) return startFresh(`/${lang}/home`);
     setProblem(status === 409 ? t.taken : status === 429 ? t.tooMany : t.failed);
     setBusy(false);
   };

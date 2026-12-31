@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="8 9 226 226">
+  <!-- An open hand in ink, the Kuwait Towers in its palm and the sea below, over watercolour. The hand is not a sign. -->
+  <defs>
+    <path id="hand" d="M86.500 191C83 176 73 167 60 152C48 138 36 127 27 116C18 104 30 94 42 103C54 112 63 124 71 131C76 135 78.500 132 77 126C73 106 62 80 57 60C53 44 70 39 75 54C81 75 89 94 95 109C97 114 99.500 113 99.500 107C99 84 98 54 101 34C103 19 120 19 121 34C122 60 121 86 121.500 107C122 113 124 113 125.500 108C131 88 138 62 147 45C154 31 169 37 165 52C159 76 151 96 148 114C147 121 149 122 152.500 116C161 102 170 87 182 75C193 64 206 74 198 87C186 106 175 125 169 144C163 164 161 182 162.500 205"/>
+    <linearGradient id="skin" x1="190" y1="50" x2="50" y2="190" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f0cf7c"/><stop offset=".4" stop-color="#dcae4e"/><stop offset=".72" stop-color="#c39a6b"/><stop offset="1" stop-color="#a47a52"/>
+    </linearGradient>
+    <linearGradient id="sea" x1="20" y1="0" x2="222" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#c9cdd1"/><stop offset=".5" stop-color="#8f969d"/><stop offset="1" stop-color="#b9bec3"/>
+    </linearGradient>
+    <!-- Uneven edges and pigment that gathers in places. -->
+    <filter id="wash" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="3" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="16" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feColorMatrix in="n" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 2.200 0 0 -.25" result="p"/>
+      <feComposite in="d" in2="p" operator="in" result="t"/>
+      <feComponentTransfer in="d" result="soft"><feFuncA type="linear" slope=".5"/></feComponentTransfer>
+      <feMerge><feMergeNode in="soft"/><feMergeNode in="t"/></feMerge>
+    </filter>
+    <filter id="paper" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="4"/></filter>
+  </defs>
+  <g filter="url(#wash)">
+    <use xlink:href="#hand" fill="url(#skin)" stroke="url(#skin)" stroke-width="5" transform="translate(5 3)"/>
+    <path fill="url(#sea)" opacity=".85" d="M22 196C52 182 80 190 110 201S176 210 220 190C212 208 190 226 150 230C104 234 48 226 22 196Z"/>
+  </g>
+  <g fill="#e2ac35"><circle cx="114.500" cy="168" r="13.500"/><circle cx="114" cy="148" r="6"/><circle cx="143.500" cy="173" r="9"/></g>
+  <g fill="#d9a63c" fill-opacity=".6"><circle cx="209" cy="54" r="3.600"/><circle cx="219" cy="66" r="2"/><circle cx="38" cy="78" r="2.600" fill="#8f969d"/></g>
+  <!-- White paper showing through the paint. -->
+  <g fill="#fff" fill-opacity=".62" filter="url(#paper)">
+    <ellipse cx="111" cy="56" rx="6" ry="26"/><ellipse cx="149" cy="72" rx="6" ry="24" transform="rotate(20 149 72)"/><ellipse cx="180" cy="98" rx="6" ry="20" transform="rotate(35 180 98)"/>
+    <ellipse cx="70" cy="80" rx="6" ry="22" transform="rotate(-18 70 80)"/><ellipse cx="50" cy="124" rx="6" ry="18" transform="rotate(-42 50 124)"/><ellipse cx="92" cy="146" rx="13" ry="20"/>
+    <ellipse cx="80" cy="207" rx="26" ry="5"/><ellipse cx="180" cy="212" rx="22" ry="5"/>
+  </g>
+  <!-- Each line is drawn twice, a hair apart, so it swells and thins like a nib. -->
+  <g fill="none" stroke="#111" stroke-linecap="round" stroke-linejoin="round">
+    <use xlink:href="#hand" stroke-width="2.600"/><use xlink:href="#hand" stroke-width="2" transform="translate(1.500 1)"/>
+    <g stroke-width="2.100">
+      <path d="M113 127V141M109.500 180 108 196M116.500 180 118 199M142 144V163M140 181 139 202M144 181 145 203"/>
+      <circle cx="113" cy="167" r="13.500"/><circle cx="113" cy="147" r="6"/><circle cx="142" cy="172" r="9"/>
+      <path stroke-width="1.300" d="M100.500 163Q113 169 125.500 163M100.500 171Q113 177 125.500 171M133.500 170Q142 174 150.500 170"/>
+    </g>
+    <path stroke-width="2.600" d="M24 197C54 184 80 192 110 202S176 211 218 191"/><path stroke-width="1.600" d="M24 197C56 185.500 82 193.800 111 203.600S177 212 218 191"/>
+    <path stroke-width="1.700" d="M52 214C76 208 96 212 116 217S164 221 188 211"/>
+  </g>
+</svg>
+

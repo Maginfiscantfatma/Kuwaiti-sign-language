@@ -4,8 +4,9 @@ import { SignLink } from "./SignLink";
 import { SignPreview } from "./SignPreview";
 
 export function AgencyList({ lang }: { lang: Locale }) {
+  const [{ id, name }] = agencies;
   return (
-    <SignPreview lang={lang}>
+    <SignPreview first={{ clipKey: `agency:${id}`, label: name[lang] }} canHide lang={lang}>
       <ul className="agency-grid">
         {agencies.map(({ id, name, icon }) => (
           <li key={id}>

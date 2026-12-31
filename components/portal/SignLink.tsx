@@ -2,23 +2,29 @@
 import Link from "next/link";
 import type { Locale } from "@/lib/i18n";
 import { getPortalText } from "@/lib/portalText";
+import { useMouseRest } from "@/lib/useMouseRest";
 import { Icon, type IconName } from "../Icon";
-import { useSignPreview } from "./SignPreview";
+import { SIGNER_ABOVE, useSignPreview } from "./SignPreview";
 
 type Props = { href: string; icon: IconName; label: string; clipKey: string; lang: Locale; row?: boolean };
 
-/** An icon link. Its small hand button shows its sign. */
+/** An icon link. Resting the mouse on it shows its sign, and so does a click on its small hand button. */
 export function SignLink({ href, icon, label, clipKey, lang, row }: Props) {
-  const show = useSignPreview();
+  const preview = useSignPreview();
+  const show = () => preview({ clipKey, label });
+  const onTile = useMouseRest(() => {
+    if (!window.matchMedia(SIGNER_ABOVE).matches) show();
+  });
+  const t = getPortalText(lang).sign;
   return (
-    <div className={`sign-link${row ? " sign-link-row" : ""}`}>
+    <div className={`sign-link${row ? " sign-link-row" : ""}`} {...onTile}>
       <Link href={href}>
         <span className="icon-tile">
           <Icon name={icon} />
         </span>
         <span className="sign-link-label">{label}</span>
       </Link>
-      <button type="button" aria-label={getPortalText(lang).sign.show(label)} title={getPortalText(lang).sign.reveal} onClick={() => show({ clipKey, label })}>
+      <button type="button" aria-label={t.show(label)} onClick={show}>
         <Icon name="hand" />
       </button>
     </div>

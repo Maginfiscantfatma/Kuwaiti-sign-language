@@ -1,6 +1,5 @@
 import { ButtonLink } from "@/components/ButtonLink";
 import { HeroDemo } from "@/components/HeroDemo";
-import { GoldLine } from "@/components/GoldLine";
 import { TopicGrid } from "@/components/TopicGrid";
 import { topics } from "@/data/signs";
 import { getPage } from "@/lib/page";
@@ -26,7 +25,6 @@ export default async function HomePage({ params }: PageProps<"/[lang]/samples">)
           <HeroDemo signs={topics[0].signs} lang={lang} />
         </div>
       </section>
-      <GoldLine />
       <div className="wrap stack">
         <section>
           <h2>{t.home.topics}</h2>

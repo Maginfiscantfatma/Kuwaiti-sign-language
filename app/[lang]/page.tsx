@@ -6,6 +6,6 @@ import { currentPerson } from "@/lib/server/person";
 
 export default async function SignInPage({ params }: PageProps<"/[lang]">) {
   const { lang } = await getPage(params);
-  if (await currentPerson()) redirect(`/${lang}/agencies`);
+  if (await currentPerson()) redirect(`/${lang}/home`);
   return <AuthScreen lang={lang}><SignInForm lang={lang} /></AuthScreen>;
 }

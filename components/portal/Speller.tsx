@@ -4,7 +4,8 @@ import { num, type Locale } from "@/lib/i18n";
 import { getPortalText } from "@/lib/portalText";
 import { toLetters } from "@/lib/spelling";
 import { Field } from "./Field";
-import { SignReveal } from "./SignReveal";
+import { SignStage } from "./SignStage";
+import { WordButton } from "./WordButton";
 
 /** Splits a word into letters and shows the sign for each one. */
 export function Speller({ lang }: { lang: Locale }) {
@@ -34,20 +35,20 @@ export function Speller({ lang }: { lang: Locale }) {
       ) : (
         <>
           <div className="speller-stage">
-            <SignReveal clipKey="word" label={word} text={word} lang={lang} />
+            <SignStage clipKey="word" label={word} text={word} lang={lang} />
           </div>
           <h2>{t.result}</h2>
           <div className="terms" dir="rtl">
             {letters.map((letter, i) => (
-              <button key={i} type="button" lang="ar" className="term term-letter" aria-pressed={i === index} onClick={() => setPicked(i)}>
+              <WordButton key={i} letter picked={i === index} onPick={() => setPicked(i)}>
                 {letter}
-              </button>
+              </WordButton>
             ))}
           </div>
           <div className="speller-stage">
             <p className="muted">{t.letter(num(index + 1, lang), num(letters.length, lang))}</p>
             <h3 className="term-title" lang="ar">{letters[index]}</h3>
-            <SignReveal key={index} clipKey={`letter:${letters[index]}`} label={letters[index]} lang={lang} />
+            <SignStage key={index} clipKey={`letter:${letters[index]}`} label={letters[index]} lang={lang} />
           </div>
         </>
       )}

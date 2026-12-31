@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 240 240">
+  <!-- The logo made simpler and stronger for the small browser tab. -->
+  <defs>
+    <path id="h" d="M86.500 191C83 176 73 167 60 152C48 138 36 127 27 116C18 104 30 94 42 103C54 112 63 124 71 131C76 135 78.500 132 77 126C73 106 62 80 57 60C53 44 70 39 75 54C81 75 89 94 95 109C97 114 99.500 113 99.500 107C99 84 98 54 101 34C103 19 120 19 121 34C122 60 121 86 121.500 107C122 113 124 113 125.500 108C131 88 138 62 147 45C154 31 169 37 165 52C159 76 151 96 148 114C147 121 149 122 152.500 116C161 102 170 87 182 75C193 64 206 74 198 87C186 106 175 125 169 144C163 164 161 182 162.500 205"/>
+    <linearGradient id="g" x1="1" y1="0" x2="0" y2="1"><stop stop-color="#f0cf7c"/><stop offset=".5" stop-color="#d9a63c"/><stop offset="1" stop-color="#a47a52"/></linearGradient>
+    <clipPath id="c"><rect width="240" height="240" rx="56"/></clipPath>
+  </defs>
+  <g clip-path="url(#c)">
+    <path fill="#fff" d="M0 0H240V240H0Z"/>
+    <use xlink:href="#h" fill="url(#g)" stroke="#111" stroke-width="9" stroke-linejoin="round" transform="translate(6 2)"/>
+    <path fill="#a3a9af" stroke="#111" stroke-width="9" d="M-10 196C40 172 80 186 116 198S200 210 250 184V250H-10Z"/>
+  </g>
+</svg>

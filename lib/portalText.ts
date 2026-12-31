@@ -6,7 +6,7 @@ import type { ProjectStatus } from "./projects";
 const en = {
   notice:
     "This is a virtual demo, not an official government site. Every name, number and answer is made up.",
-  nav: { agencies: "Agencies", reference: "Deaf Reference", review: "Review", requests: "My requests", profile: "Profile", signOut: "Log out" },
+  nav: { agencies: "Agencies", reference: "Deaf Reference", review: "Review", requests: "My requests", signOut: "Log out" },
   login: {
     title: "Peace be upon you, and God’s mercy and blessings",
     greeter: "A cartoon Kuwaiti man in a dishdasha, ghutra and iqal. He salutes, makes a half circle with his index finger and thumb on the right of his chest, points up, then takes something from above his head with both hands and gives it to you.",
@@ -82,7 +82,8 @@ const en = {
   gate: { title: "Sign in first", text: "These screens open after you sign in." },
   sign: {
     region: "Sign language screen",
-    idle: "Click a hand button to see its sign language.",
+    idle: "Move the mouse over a card to see its sign language.",
+    hint: "Touch a hand button to see its sign language.",
     missing: "No sign from a trusted source yet",
     missingWhy: "We found no Kuwaiti or Arabic sign that we may use, and we don’t make signs up.",
     language: { kuwaiti: "Kuwaiti sign", arabic: "Arabic sign, not Kuwaiti" },
@@ -148,7 +149,7 @@ const en = {
     timeTest: (n: string) => `The test for these signs is level ${n}.`,
     openTests: "Go to the tests",
     level: (n: string) => `Level ${n}`,
-    pick: "Choose a word to see its sign",
+    pick: "Point at a word, or click it, to see its sign",
     test: "Test this level",
   },
   speller: {
@@ -289,7 +290,7 @@ export type PortalText = typeof en;
 
 const ar: PortalText = {
   notice: "هذا موقع افتراضي للتجربة وليس موقعاً حكومياً رسمياً. كل الأسماء والأرقام والإجابات غير حقيقية.",
-  nav: { agencies: "الجهات", reference: "مرجع الصم", review: "المراجعة", requests: "طلباتي", profile: "ملفي", signOut: "تسجيل الخروج" },
+  nav: { agencies: "الجهات", reference: "مرجع الصم", review: "المراجعة", requests: "طلباتي", signOut: "تسجيل الخروج" },
   login: {
     title: "السلام عليكم ورحمة الله وبركاته",
     greeter: "رجل كويتي كرتوني يلبس الدشداشة والغترة والعقال. يؤدي التحية العسكرية، ثم يصنع نصف دائرة بالسبابة والإبهام على صدره الأيمن، ثم يشير بالسبابة إلى الأعلى، ثم كأنه يمسك شيئاً بيديه من فوق رأسه ويعطيك إياه.",
@@ -365,7 +366,8 @@ const ar: PortalText = {
   gate: { title: "سجّل الدخول أولاً", text: "تفتح هذه الشاشات بعد تسجيل الدخول." },
   sign: {
     region: "شاشة لغة الإشارة",
-    idle: "انقر على زر اليد لترى الشرح بلغة الإشارة.",
+    idle: "مرّر الفأرة على أي بطاقة لترى الشرح بلغة الإشارة.",
+    hint: "المس زر اليد لترى شرح البطاقة بلغة الإشارة.",
     missing: "لا توجد إشارة من مصدر موثوق بعد",
     missingWhy: "لم نجد إشارة كويتية أو عربية يُسمح باستخدامها، ولا نخترع الإشارات.",
     language: { kuwaiti: "إشارة كويتية", arabic: "إشارة عربية وليست كويتية" },
@@ -429,7 +431,7 @@ const ar: PortalText = {
     timeTest: (n) => `اختبار هذه الإشارات في المستوى ${n}.`,
     openTests: "اذهب إلى الاختبارات",
     level: (n) => `المستوى ${n}`,
-    pick: "اختر كلمة لترى إشارتها",
+    pick: "مرّر الفأرة على كلمة أو اضغطها لترى إشارتها",
     test: "اختبر نفسك في هذا المستوى",
   },
   speller: {

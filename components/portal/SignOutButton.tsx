@@ -6,7 +6,7 @@ import { getPortalText } from "@/lib/portalText";
 import { SaveFailed } from "./SaveFailed";
 import { useCitizen } from "./SessionGate";
 
-export function SignOutButton({ lang, className = "sign-out" }: { lang: Locale; className?: string }) {
+export function SignOutButton({ lang }: { lang: Locale }) {
   const citizen = useCitizen();
   const [state, setState] = useState<"ready" | "busy" | "failed">("ready");
   if (!citizen) return null;
@@ -17,7 +17,7 @@ export function SignOutButton({ lang, className = "sign-out" }: { lang: Locale; 
   };
   return (
     <>
-      <button type="button" className={className} disabled={state === "busy"} onClick={leave}>{getPortalText(lang).nav.signOut}</button>
+      <button type="button" className="sign-out" disabled={state === "busy"} onClick={leave}>{getPortalText(lang).nav.signOut}</button>
       {state === "failed" && <SaveFailed show lang={lang} />}
     </>
   );

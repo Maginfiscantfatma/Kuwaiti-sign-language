@@ -2,16 +2,20 @@
 import { useState } from "react";
 import type { Locale } from "@/lib/i18n";
 import { getPortalText } from "@/lib/portalText";
+import { useMouseRest } from "@/lib/useMouseRest";
 import { Icon } from "../Icon";
 import { SignStage } from "./SignStage";
 
-/** Keeps the sign hidden until its button is clicked. */
-export function SignReveal({ clipKey, label, text, lang }: { clipKey: string; label: string; text?: string; lang: Locale }) {
-  const [open, setOpen] = useState(false);
+type Props = { clipKey: string; label: string; text?: string; canHide: boolean; lang: Locale };
+
+/** Shows the sign from the start. With `canHide` it can be hidden, then shown again by a click or by resting the mouse. */
+export function SignReveal({ clipKey, label, text, canHide, lang }: Props) {
+  const [hidden, setHidden] = useState(false);
+  const onButton = useMouseRest(() => setHidden(false));
   const t = getPortalText(lang).sign;
-  if (!open) {
+  if (hidden) {
     return (
-      <button type="button" className="btn btn-plain sign-reveal" onClick={() => setOpen(true)}>
+      <button type="button" className="btn btn-plain sign-reveal" autoFocus onClick={() => setHidden(false)} {...onButton}>
         <Icon name="hand" />
         {t.reveal}
       </button>
@@ -20,7 +24,7 @@ export function SignReveal({ clipKey, label, text, lang }: { clipKey: string; la
   return (
     <div className="sign-open">
       <SignStage clipKey={clipKey} label={label} text={text} lang={lang} />
-      <button type="button" className="btn btn-plain" autoFocus onClick={() => setOpen(false)}>{t.hide}</button>
+      {canHide && <button type="button" className="btn btn-plain" onClick={() => setHidden(true)}>{t.hide}</button>}
     </div>
   );
 }

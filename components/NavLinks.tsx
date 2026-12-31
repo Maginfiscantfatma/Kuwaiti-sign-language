@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { getHomeText } from "@/lib/homeText";
 import { getMessages, type Locale } from "@/lib/i18n";
 import { getPortalText } from "@/lib/portalText";
 import { useCitizen } from "./portal/SessionGate";
@@ -18,12 +19,12 @@ export function NavLinks({ lang }: { lang: Locale }) {
   const inReview = pathname === review;
   const inReference = pathname.startsWith(reference);
   const links = [
+    { href: `/${lang}/home`, label: getHomeText(lang).title, current: pathname === `/${lang}/home` },
     { href: agencies, label: t.agencies, current: pathname.startsWith(agencies) && !inReference && !inReview },
     { href: reference, label: t.reference, current: inReference },
     citizen.boss
       ? { href: review, label: t.review, current: inReview }
       : { href: `/${lang}/requests`, label: t.requests, current: pathname === `/${lang}/requests` },
-    { href: `/${lang}/profile`, label: t.profile, current: pathname === `/${lang}/profile` },
   ];
   return (
     <nav className="nav" aria-label={getMessages(lang).mainNav}>
