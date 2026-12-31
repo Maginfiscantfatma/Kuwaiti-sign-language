@@ -129,6 +129,19 @@ const flatEdge = (x: number, top: number) => digit("back", [x, -8], [x, -20], [x
 const AT_VIEWER: Digit = { ...digit("front", [11, -9], [11, -9.5], [11.5, -9.5], [11.5, -9]), near: true };
 
 /** Hands for the time signs in timeSigns.ts. */
+/** An open hand with the fingers together, for the greeting on the sign in screen. */
+export const openPalm = hand(FACING, fingers(1, 1, 1, 1), THUMB.side);
+
+const tucked = (i: number): Digit => {
+  const y = -5 + (3 - i) * 6;
+  return digit("front", [-5, y], [-3, y], [-1, y], [1, y]);
+};
+/** The index finger and thumb make a half circle, open to the side. The other fingers are closed. */
+export const sideArc = hand(SIDE, [tucked(0), tucked(1), tucked(2), digit("front", [9, -14], [16, -23], [24, -28], [35, -29])], digit("front", [9, 6], [16, 15], [24, 20], [35, 21]));
+/** Holds one side of something wide. The other hand holds the other side, so the fingers must not meet. */
+const onSide = (i: number) => digit("back", [-7 + i * 1.6, -8], [-7 + i * 1.8, -22 + i], [-3 + i * 2, -34 + i * 2], [6 + i * 2, -43 + i * 3]);
+export const bothHold = hand(SIDE, [onSide(3), onSide(2), onSide(1), onSide(0)], digit("front", [3, 10], [12, 5], [18, -2], [22, -11]));
+
 export const timeHands = {
   point: hand(FACING, fingers(0, 0, 0, 1), THUMB.across),
   /** The index finger points straight at the viewer, so only its tip shows. */

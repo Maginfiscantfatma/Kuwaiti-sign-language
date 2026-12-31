@@ -23,6 +23,8 @@ const PATHS = {
   question: "M12 3a9 9 0 1 0 .01 0M9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.8.4-1 .9-1 1.700M12 16.500h.01",
   request: "M6 3h9l4 4v14H6zM14 3v5h5M9 12h6M9 16h6",
   lock: "M6 11h12v9H6zM8.500 11V8a3.500 3.500 0 0 1 7 0v3",
+  pause: "M9 6v12M15 6v12",
+  play: "M8 5.500v13l10.500-6.500z",
 } as const;
 
 export type IconName = keyof typeof PATHS;

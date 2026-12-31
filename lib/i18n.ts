@@ -14,8 +14,8 @@ export const num = (value: number, lang: Locale) =>
   new Intl.NumberFormat(lang === "ar" ? "ar-u-nu-arab" : "en").format(value);
 
 const en = {
-  siteName: "Deaf Staff Bureau Reference",
-  siteTitle: "Civil Service Bureau reference for Deaf Kuwaitis (virtual)",
+  siteName: "Kuwaiti Staff Affairs Bureau for the Deaf",
+  siteTitle: "Kuwaiti Staff Affairs Bureau for the Deaf (virtual)",
   siteDescription: "A virtual reference that answers Deaf citizens in writing and Kuwaiti sign language.",
   skip: "Skip to content",
   mainNav: "Main",
@@ -96,8 +96,8 @@ const en = {
 export type Messages = typeof en;
 
 const ar: Messages = {
-  siteName: "مرجع ديوان الموظفين للصم",
-  siteTitle: "مرجع ديوان شؤون الموظفين لفئة الصم الكويتيين (افتراضي)",
+  siteName: "ديوان شؤون الموظفين الكويتيين لفئة الصم",
+  siteTitle: "ديوان شؤون الموظفين الكويتيين لفئة الصم (افتراضي)",
   siteDescription: "مرجع افتراضي يجيب المواطنين الصم كتابةً وبلغة الإشارة الكويتية.",
   skip: "انتقل إلى المحتوى",
   mainNav: "القائمة الرئيسية",
