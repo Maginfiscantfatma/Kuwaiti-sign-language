@@ -5,7 +5,7 @@ import type { Locale } from "@/lib/i18n";
 import { Avatar } from "./Avatar";
 import { useCitizen } from "./portal/SessionGate";
 
-/** The signed-in person under the site name: photo, name, role and department in one frame. The home page shows them itself. */
+/** The signed-in person under the site name: photo, name, role and department in one frame. the profile page shows them itself. */
 export function UserName({ lang }: { lang: Locale }) {
   const citizen = useCitizen();
   const onHome = usePathname() === `/${lang}/home`;

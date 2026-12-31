@@ -2,8 +2,7 @@ import type { Locale } from "./i18n";
 
 /** Text for the first page after signing in, for the replies and for the bell. */
 const en = {
-  title: "Home",
-  welcome: "Welcome to your page",
+  title: "User profile",
   allRequests: "All my requests",
   replies: "Replies to you",
   noReplies: "No replies yet. When the manager answers, you will see it here.",
@@ -15,8 +14,7 @@ const en = {
 };
 
 const ar: typeof en = {
-  title: "الرئيسية",
-  welcome: "أهلاً بك في صفحتك",
+  title: "ملف المستخدم",
   allRequests: "كل طلباتي",
   replies: "إشعارات الرد",
   noReplies: "لا توجد ردود بعد. عندما يرد المدير، سترى رده هنا.",

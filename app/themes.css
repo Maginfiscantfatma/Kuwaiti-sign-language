@@ -21,7 +21,6 @@
   --wave-1: #dcebd0;
   --wave-2: #a9cc8f;
   --wave-3: #d2a548;
-  --banner: radial-gradient(50% 80% at 10% 0%, #f3dfb0b3, transparent), radial-gradient(60% 80% at 95% 20%, #cfe3bd99, transparent), #fff;
   /* Light on the right, dark on the left, in both languages. The light part ends before the words. */
   --button: linear-gradient(to left, #c3922e, #906519 20px, #5c3e0c);
   --button-hover: linear-gradient(to left, #ab7e24, #7d5714 20px, #4c3309);
@@ -45,7 +44,6 @@ body[data-role="citizen"] {
   --wave-1: #dfe5ea;
   --wave-2: #bcc8d2;
   --wave-3: #94a4b3;
-  --banner: radial-gradient(50% 90% at 8% 0%, #dcdfea, transparent), radial-gradient(60% 90% at 96% 10%, #d3dde5, transparent), #f9fafb;
   --button: linear-gradient(to left, #94a4b3, #5b6875 20px, #38434e);
   --button-hover: linear-gradient(to left, #8192a2, #4d5966 20px, #2c353e);
 }
@@ -68,7 +66,6 @@ body[data-role="employee"] {
   --wave-1: #d9efcc;
   --wave-2: #aedb98;
   --wave-3: #7fc4a0;
-  --banner: radial-gradient(50% 90% at 8% 0%, #d2f0e0, transparent), radial-gradient(60% 90% at 96% 10%, #dcf2c6, transparent), #fbfef9;
   --button: linear-gradient(to left, #82b964, #47782f 20px, #2b5422);
   --button-hover: linear-gradient(to left, #70a653, #3b6726 20px, #22451b);
 }
@@ -91,11 +88,7 @@ body[data-role="manager"] {
   --wave-1: #ecd59b;
   --wave-2: #d6ae4c;
   --wave-3: #b0822a;
-  --banner: linear-gradient(120deg, #4b3408, #8a6217 45%, #6d4c0f 70%, #94691a);
-  --banner-ink: #fff;
   --button: linear-gradient(to left, #d6ae4c, #8f6518 20px, #4b3408);
   --button-hover: linear-gradient(to left, #c3992f, #7b5710 20px, #3a2805);
 }
-body[data-role="manager"] .banner { border-color: #d6ae4c; }
-body[data-role="manager"] .banner .btn-primary { background: linear-gradient(to left, #f7e7b8, #dcb95f) border-box; color: #33240a; }
 body[data-role="manager"] .icon-tile { background: linear-gradient(135deg, #a87a20, #5c410b); }

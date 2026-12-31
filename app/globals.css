@@ -81,8 +81,6 @@ h1:focus { outline: none; box-shadow: none; }
 .waves path:nth-child(2) { fill: var(--wave-2); opacity: 0.75; }
 .waves path:nth-child(3) { fill: var(--wave-3); opacity: 0.85; }
 .waves path:nth-child(4) { fill: var(--main-deep); }
-.waves-banner { height: clamp(56px, 8vw, 100px); }
-.waves-banner path:nth-child(4) { fill: var(--main); }
 /* Behind words, so very light. */
 .waves-top { position: absolute; z-index: -1; inset: auto 0 0; height: 75%; opacity: 0.22; }
 .waves-top path:nth-child(4) { fill: var(--wave-1); }

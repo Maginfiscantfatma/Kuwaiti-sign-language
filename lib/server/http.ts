@@ -6,11 +6,14 @@ import { getPerson, type Person } from "./person";
 
 export { ApiError };
 
+/** A ready answer, such as a photo. `instanceof` misses it when Next.js has replaced the Response class while running. */
+const isResponse = (value: unknown): value is Response => Object.prototype.toString.call(value) === "[object Response]";
+
 /** Runs a route for anyone, sends what it gives back, and turns problems into clear replies. */
 export async function replyToAnyone(work: () => Promise<unknown>) {
   try {
     const result = await work();
-    if (result instanceof Response) return result;
+    if (isResponse(result)) return result;
     return Response.json(result, { headers: { "Cache-Control": "no-store" } });
   } catch (error) {
     if (error instanceof ApiError) return Response.json({ error: error.message }, { status: error.status });

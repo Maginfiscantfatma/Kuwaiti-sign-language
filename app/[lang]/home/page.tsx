@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { ProfileView } from "@/components/account/ProfileView";
-import { HomeBanner } from "@/components/home/HomeBanner";
 import { SessionGate } from "@/components/portal/SessionGate";
 import { getHomeText } from "@/lib/homeText";
 import { getPage } from "@/lib/page";
@@ -22,8 +21,7 @@ export default async function HomePage({ params }: Props) {
   const profile = { id, name, email, department, dob, phone, boss, photo };
   return (
     <SessionGate lang={lang}>
-      <div className="wrap page home">
-        <HomeBanner profile={profile} lang={lang} />
+      <div className="wrap page">
         <ProfileView profile={profile} lang={lang} />
       </div>
     </SessionGate>
